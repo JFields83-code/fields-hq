@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fields HQ">
+<meta name="theme-color" content="#171314">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Fields HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#171314;--mute:#655a54;--line:#e6dccd;--red:#c4161c;--gold:#f4bb45;--sand:#fbecd0}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.35;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,p{margin:0}
+h2{font-size:1.2rem;font-weight:700}
+.slab{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.scene{position:relative;height:20.5rem;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.head{position:relative;padding:calc(1.4rem + env(safe-area-inset-top)) 1.4rem 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;font-weight:600}
+.head h1{font-size:2.6rem;line-height:1;margin-top:.3rem;overflow-wrap:anywhere}
+.next{position:relative;margin:-6.4rem 1.1rem 0;background:var(--ink);color:#fff;border-radius:1.6rem;overflow:hidden;box-shadow:0 12px 28px rgba(23,19,20,.28)}
+.stripes i{display:block;height:6px;background:#d01f26;margin-bottom:5px}
+.next .in{padding:.6rem 1.25rem 1.2rem}
+.big{color:var(--gold);line-height:1;font-size:4.2rem;margin:.1rem 0 .2rem}
+.big small{font-size:1.6rem;margin-left:.4rem;letter-spacing:0}
+.big.words{font-size:2.7rem;padding:.4rem 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.what{font-size:1.25rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.left{font-size:.95rem;color:#d8cfc6}
+.late{margin-top:.7rem;padding-top:.7rem;border-top:1px solid #4a4142;font-size:.95rem;color:#ffd27a;font-weight:600}
+.btn{flex:none;min-height:44px;padding:0 1.2rem;border:0;border-radius:3rem;background:var(--sand);font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+.btn.go{background:#d01f26;color:#fff;font-weight:700;min-height:48px}
+.btn.on{background:var(--red);color:#fff}
+.body{padding:1.5rem 1.1rem calc(6rem + env(safe-area-inset-bottom));display:grid;gap:1.7rem}
+.links{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem .2rem}
+.links a,.links button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;white-space:nowrap}
+.links span{width:3.6rem;height:3.6rem;border-radius:50%;background:#faf1e2;color:#a81319;display:grid;place-items:center}
+.links svg{width:1.7rem;height:1.7rem}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.item{display:flex;align-items:center;border-top:1px solid var(--line)}
+.item .tick{flex:1;min-height:3.2rem;padding:.35rem 0;border:0;background:none;display:flex;align-items:center;gap:.8rem;text-align:left;font-weight:500}
+.item .tick b{font-weight:500;overflow-wrap:anywhere}
+.item em{font-style:normal;font-size:.9rem;color:var(--mute);white-space:nowrap;margin-left:auto}
+.item em.over{color:#b5121a;font-weight:700}
+.dot{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;color:transparent}
+.dot svg{width:.9rem;height:.9rem;stroke-width:4}
+[aria-pressed=true] .dot{background:var(--red);color:#fff}
+.more{width:44px;height:44px;margin-right:-.7rem;border:0;background:none;color:var(--mute);font-size:1.3rem;line-height:1}
+.empty{color:var(--mute);border-top:1px solid var(--line);padding:.9rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.h{border-top:1px solid var(--line);min-height:3.7rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.h>div:first-child b{display:block;font-weight:700}
+.h small{font-size:.9rem;color:var(--mute)}
+.h small.st{color:#b5121a;font-weight:700}
+.step{display:flex;gap:.5rem}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);font-size:1.4rem;line-height:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;padding:.2rem 0 1rem;font-size:.82rem;color:var(--mute);text-align:center}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;height:5.6rem}
+.week i{display:block;border-radius:.4rem;background:var(--gold);min-height:4px}
+.week i.n{background:#d9cdbd}
+.week .now i{background:var(--red)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.tabs button{height:3.9rem;border:0;background:none;font-weight:600;color:var(--mute)}
+.tabs [aria-current]{color:#b5121a}
+.note{background:var(--sand);padding:.8rem 1rem;border-radius:1rem;font-size:.92rem}
+dialog{border:0;border-radius:1.5rem;padding:1.4rem;width:min(26rem,calc(100vw - 2rem));color:var(--ink);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(23,19,20,.6)}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input,select{width:100%;min-height:48px;font-size:max(16px,1rem);font-weight:400;border:1px solid #b09f8b;border-radius:.8rem;padding:0 .8rem;background:#fff}
+label.ck{display:flex;align-items:center;gap:.6rem}
+label.ck input{width:1.5rem;min-height:1.5rem;accent-color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end}
+.err{color:#b5121a;font-weight:600;font-size:.95rem}
+.login{min-height:100vh;display:grid;place-items:center;padding:1.2rem;background:linear-gradient(#ffd050,#e2321f)}
+.login form{background:#fff;border-radius:1.6rem;padding:1.6rem;width:min(24rem,100%)}
+.login h1{font-size:2.3rem}
+#toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:2rem;padding:.7rem 1.2rem;font-weight:600;z-index:9;max-width:90vw}
+#toast:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:899px){[data-view=home] .hl,[data-view=health] .hm,[data-view=health] .side{display:none}[data-view=health] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=health] .hl h2{font:700 2.2rem/1.2 'Zilla Slab',Georgia,serif}}
+@media(min-width:900px){
+html{font-size:clamp(13px,1.18vw,30px)}
+.app{display:grid;grid-template-columns:43% 57%;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end}
+.scene{position:absolute;inset:0;height:100%}
+.head{padding:2.3rem 2.4rem 0}.head h1{font-size:4.3rem}.top{font-size:1.3rem}
+.next{margin:0;border-radius:0;box-shadow:none;background:none}
+.stripes{padding:0 2.4rem}.next .in{padding:.6rem 2.4rem 2.2rem}
+.big{font-size:7rem}.big small{font-size:2.5rem}.big.words{font-size:4rem}
+.what{font-size:1.75rem}.left,.next .k,.late{font-size:1.15rem}
+.next .btn{min-height:3.7rem;padding:0 2.2rem;font-size:1.3rem}
+.body{padding:1.6rem 2.4rem;grid-template-columns:1fr 1fr;gap:1.4rem 2.2rem;align-content:start;grid-template-rows:auto}
+.wide{grid-column:1/-1}
+.links{gap:.9rem .5rem}.links a,.links button{font-size:1rem}
+.links span{width:4.7rem;height:4.7rem;background:var(--red);color:#fff}.links svg{width:2.2rem;height:2.2rem}
+.links>:nth-child(even) span{background:var(--gold);color:var(--ink)}
+.chips .btn{flex:1 0 28%;min-height:2.8rem}
+.today{grid-column:1}.fun{grid-column:1}.hl{grid-column:2;grid-row:var(--r)/span 2}
+.h{min-height:3.3rem}.hd{min-height:2.4rem}
+.step button,.more{width:max(44px,2.4rem);height:max(44px,2.4rem)}
+.week{padding-bottom:.6rem}.week div{height:3.9rem}
+.tabs{display:none}
+#toast{bottom:2rem}}
+@media(max-width:899px){.wideonly{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="firebase-config.js"></script>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => { try { const x = new URL(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : 'https://' + u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+const pad = (n) => String(n).padStart(2, '0');
+const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const parse = (k, t = '00:00') => { const [y, m, d] = k.split('-').map(Number), [h, i] = t.split(':').map(Number); return new Date(y, m - 1, d, h, i); };
+const clock = (d) => { const h = d.getHours(); return [`${h % 12 || 12}:${pad(d.getMinutes())}`, h < 12 ? 'AM' : 'PM']; };
+const time = (t) => clock(parse('2000-01-01', t)).join(' ');
+const day = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const gap = (ms) => { const m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60), r = m % 60; return [h && `${h} hour${h > 1 ? 's' : ''}`, r && `${r} minute${r > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
+const icon = (d) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const TICK = icon('M5 12.5l4.5 4.5L19 7');
+
+const LINKS = [
+  ['LinkedIn', 'https://www.linkedin.com', 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M5 20c0-4 3-6 7-6s7 2 7 6'],
+  ['Gmail', 'https://mail.google.com', 'M3 6h18v12H3zM3 7l9 7 9-7'],
+  ['FSU', 'https://fsuengage.uncfsu.edu/dashboard', 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6'],
+  ['Claude', 'https://claude.ai', 'M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5'],
+  ['Report', 'https://jfields83-code.github.io/fields-field-report', 'M4 20V10M10 20V4M16 20v-8M21 20H3'],
+  ['Family', 'https://jfields83-code.github.io/fields-family-hub/family_calendar.html', 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6'],
+  ['USAJobs', 'https://www.usajobs.gov', 'M5 21V4M5 5h14l-3 4 3 4H5'],
+  ['Indeed', 'https://www.indeed.com', 'M3 8h18v11H3zM9 8V5h6v3M3 13h18'],
+  ['GitHub', 'https://github.com/jfields83-code', 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'],
+  ['Calendar', 'https://calendar.google.com', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4']
+];
+const FUN = [['Scores', 'https://www.espn.com'], ['YouTube', 'https://www.youtube.com'], ['News', 'https://news.google.com'], ['FanDuel', 'https://www.fanduel.com'], ['PrizePicks', 'https://www.prizepicks.com']];
+
+/* ---------- saving ---------- */
+const LOCAL = 'fields-hq-v1';
+const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {} });
+let S = blank(), view = 'home', cloud = null, user = null, ready = false, loadError = '';
+const readLocal = () => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(LOCAL) || '{}') }; } catch { return blank(); } };
+function toast(t) { $('#toast').textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => { $('#toast').textContent = ''; }, 3500); }
+// Writes one field at a time so two devices never overwrite each other's changes.
+function save(path, value) {
+  let o = S;
+  path.slice(0, -1).forEach((p) => { o = o[p] ??= {}; });
+  if (value === undefined) delete o[path.at(-1)]; else o[path.at(-1)] = value;
+  render();
+  if (cloud) cloud.write(path, value).catch(() => toast('That did not save. Check your connection.'));
+  else try { localStorage.setItem(LOCAL, JSON.stringify(S)); } catch { toast('This device would not save that.'); }
+}
+
+/* ---------- today's list ---------- */
+const doneKey = (it, d) => it.daily ? d : it.date;
+const isDone = (it, d) => !!S.done?.[doneKey(it, d)]?.[it.id];
+function listFor(d) {
+  return Object.entries(S.items || {}).map(([id, it]) => ({ ...it, id }))
+    .filter((it) => it.daily || it.date === d || (it.kind !== 'appt' && it.date < d && !isDone(it, d)))
+    .map((it) => ({ ...it, done: isDone(it, d), at: parse(it.daily ? d : it.date, it.time) }))
+    .sort((a, b) => a.at - b.at);
+}
+function pickNext(now, list) {
+  const appt = list.find((i) => i.kind === 'appt' && !i.done && now - i.at < 30 * 60000);
+  const late = list.filter((i) => i.kind !== 'appt' && !i.done && i.at < now);
+  if (appt) return { it: appt, kicker: appt.at <= now ? 'Happening now' : 'Next appointment', late };
+  const ob = list.find((i) => i.kind !== 'appt' && !i.done);
+  if (ob) return { it: ob, kicker: ob.at < now ? 'Overdue' : 'No more appointments. Next up', late: late.filter((i) => i.id !== ob.id) };
+  const today = key(now);
+  const soon = Object.entries(S.items || {}).map(([id, it]) => ({ ...it, id })).filter((i) => !i.daily && i.date > today && !isDone(i, today))
+    .map((i) => ({ ...i, at: parse(i.date, i.time) })).sort((a, b) => (a.kind !== 'appt') - (b.kind !== 'appt') || a.at - b.at)[0];
+  return soon ? { it: soon, kicker: 'Clear today. Coming up ' + day(soon.at), later: true, late: [] } : { late: [] };
+}
+
+/* ---------- health ---------- */
+const H = (d) => S.health?.[d] || {};
+function streak(now) {
+  let n = 0, d = H(key(now)).night > 0 ? now : addDays(now, -1);
+  while (H(key(d)).night > 0) { n++; d = addDays(d, -1); }
+  return n;
+}
+const hrs = (v) => v === undefined ? 'Not logged' : `${v} hour${v === 1 ? '' : 's'}`;
+
+/* ---------- drawing the page ---------- */
+function scene(now) {
+  const h = now.getHours(), p = h >= 4 && h < 12 ? 0 : h >= 12 && h < 18 ? 1 : 2;
+  const c = [
+    ['Let’s get after it', '#ffd050', '#e2321f', '#fff0b8', .34, '#fff3cf', '#a3141a', '#6f0d13', '#171314'],
+    ['Keep it moving', '#7ccbf0', '#fff0c0', '#ffffff', .38, '#f9b92f', '#c4161c', '#8f1118', '#171314'],
+    ['Finish strong', '#2a1a30', '#c2262b', '#ffb05c', .12, '#f8d37e', '#7a1019', '#450a11', '#ffffff']][p];
+  let rays = '';
+  for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9, b = a + Math.PI / 18, f = (g, t, o) => (o + 900 * g(t)).toFixed(0); rays += `M328 192L${f(Math.cos, a, 328)} ${f(Math.sin, a, 192)}L${f(Math.cos, b, 328)} ${f(Math.sin, b, 192)}Z`; }
+  const wide = matchMedia('(min-width:900px)').matches;
+  return { cheer: c[0], ink: c[8], svg: `<svg viewBox="0 0 390 ${wide ? 510 : 330}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c[1]}"/><stop offset="${wide ? .68 : 1}" stop-color="${c[2]}"/></linearGradient></defs><rect width="390" height="510" fill="url(#g)"/><g transform="translate(0 ${wide ? 62 : 0})"><path d="${rays}" fill="${c[3]}" opacity="${c[4]}"/><circle cx="328" cy="192" r="45" fill="${c[5]}"/><path d="M0 226C50 196 88 210 128 224s78-30 122-26 92 30 140 6v306H0z" fill="${c[6]}"/><path d="M0 252C70 226 120 254 180 250s130-34 210-8v268H0z" fill="${wide ? '#171314' : c[7]}"/></g></svg>` };
+}
+function nextCard(now, n) {
+  const st = '<div class="stripes" aria-hidden="true"><i></i><i></i></div>';
+  if (!n.it) return `${st}<div class="in"><div class="k">Nothing on the board</div><div class="big words slab">You’re clear</div><div class="row"><div class="left">Add your next appointment or task.</div><button class="btn go" data-act="add">Add</button></div></div>`;
+  const [t, ap] = clock(n.it.at), url = safeUrl(n.it.link || ''), diff = n.it.at - now;
+  const left = n.later ? day(n.it.at) : diff > 0 ? 'In ' + gap(diff) : n.it.kind === 'appt' ? 'Started ' + gap(-diff) + ' ago' : 'Was due ' + gap(-diff) + ' ago';
+  const b = url && n.it.kind === 'appt' ? `<a class="btn go" href="${esc(url)}" target="_blank" rel="noopener">Join</a>` : n.later ? `<button class="btn go" data-act="edit" data-id="${esc(n.it.id)}">Details</button>` : `<button class="btn go" data-act="done" data-id="${esc(n.it.id)}">Mark done</button>`;
+  return `${st}<div class="in"><div class="k">${esc(n.kicker)}</div><div class="big slab">${t}<small>${ap}</small></div><div class="row"><div><div class="what">${esc(n.it.title)}</div><div class="left">${left}</div></div>${b}</div>${n.late.length ? `<div class="late">Overdue: ${n.late.map((i) => esc(i.title)).join(', ')}</div>` : ''}</div>`;
+}
+function render() {
+  if (!ready) return;
+  const now = new Date(), d = key(now), sc = scene(now), list = listFor(d), n = pickNext(now, list), h = H(d), sk = streak(now);
+  const others = list.filter((i) => i.id !== n.it?.id);
+  const week = [6, 5, 4, 3, 2, 1, 0].map((b) => { const x = addDays(now, -b), v = H(key(x)).night || 0; return `<div class="${b ? '' : 'now'}"><i class="${v ? '' : 'n'}" style="height:${Math.min(100, v * 10) * .72}%"></i>${addDays(x, -1).toLocaleDateString('en-US', { weekday: 'short' })}</div>`; }).join('');
+  const focus = document.activeElement?.dataset?.act && [document.activeElement.dataset.act, document.activeElement.dataset.id];
+  const step = (f, label) => `<div class="step"><button data-act="step" data-id="${f}:-0.5" aria-label="Less ${esc(label)}">−</button><button data-act="step" data-id="${f}:0.5" aria-label="More ${esc(label)}">+</button></div>`;
+  const nurl = safeUrl(S.nightUrl || '');
+  $('#root').innerHTML = `<div class="app" data-view="${view}">
+<div class="side"><div class="scene">${sc.svg}<div class="head" style="color:${sc.ink}"><div class="top"><span>${now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span>${clock(now).join(' ')}</span></div><h1 class="slab">${sc.cheer}${S.name ? ', ' + esc(S.name) : ''}</h1></div></div>
+<section class="next" aria-label="Next up">${nextCard(now, n)}</section></div>
+<main class="body">
+${cloud ? '' : '<div class="note wide">Saving on this device only. Connect Firebase to sync your phone and StanbyME.</div>'}
+<nav class="links wide hm" aria-label="Launch">${LINKS.map(([t, u, i]) => `<a href="${u}" target="_blank" rel="noopener"><span>${icon(i)}</span>${t}</a>`).join('')}</nav>
+<section class="hm today"><div class="hd"><h2>${n.it && !n.later ? 'Also today' : 'Today'}</h2><button class="btn" data-act="add">Add</button></div>
+${others.map((i) => `<div class="item"><button class="tick" data-act="done" data-id="${esc(i.id)}" aria-pressed="${i.done}"><span class="dot">${TICK}</span><b>${esc(i.title)}</b><em class="${!i.done && i.at < now && i.kind !== 'appt' ? 'over' : ''}">${!i.daily && i.date < d ? 'Due ' + day(i.at) : time(i.time)}</em></button><button class="more" data-act="edit" data-id="${esc(i.id)}" aria-label="Edit ${esc(i.title)}">⋯</button></div>`).join('') || `<div class="empty">${n.it && !n.later ? 'Nothing else today.' : 'Nothing scheduled today.'}</div>`}
+${n.it && !n.later ? `<div class="item"><button class="tick" data-act="edit" data-id="${esc(n.it.id)}"><b style="color:var(--mute)">Edit next up</b></button></div>` : ''}</section>
+<section class="hl" style="--r:${cloud ? 2 : 3}"><div class="hd"><h2>Health</h2>${nurl ? `<a class="btn" href="${esc(nurl)}" target="_blank" rel="noopener">Open app</a>` : ''}</div>
+<div class="h"><div>${esc(S.nightName || 'Night hours')}<b>${hrs(h.night)}</b><small class="st">${sk ? sk + (sk > 1 ? ' nights' : ' night') + ' in a row' : ''}</small></div>${step('night', S.nightName || 'night hours')}</div>
+<div class="week">${week}</div>
+<div class="h"><div>Sleep<b>${hrs(h.sleep)}</b></div>${step('sleep', 'sleep')}</div>
+<div class="h"><div>Water<b>${h.water || 0} of 8 glasses</b></div><div class="step"><button data-act="step" data-id="water:-1" aria-label="Remove a glass">−</button><button data-act="step" data-id="water:1" aria-label="Add a glass">+</button></div></div>
+<div class="h"><div>Weight<b>${h.weight ? h.weight + ' lb' : 'Not logged'}</b></div><button class="btn" data-act="weight">${h.weight ? 'Change' : 'Log weight'}</button></div>
+<div class="h"><div>Workout<b>${h.workout ? 'Complete' : 'Not yet'}</b></div><button class="btn ${h.workout ? 'on' : ''}" data-act="workout">${h.workout ? 'Done' : 'Mark done'}</button></div></section>
+<section class="fun hm"><div class="hd"><h2>Unwind</h2><button class="btn wideonly" style="flex:none;min-height:44px" data-act="settings">Settings</button></div><div class="chips">${FUN.map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></section>
+</main>
+<nav class="tabs" aria-label="Main"><button data-act="view" data-id="home" ${view === 'home' ? 'aria-current="page"' : ''}>Home</button><button data-act="view" data-id="health" ${view === 'health' ? 'aria-current="page"' : ''}>Health</button><button data-act="settings">Settings</button></nav></div>`;
+  if (focus && !$('#dlg').open) [...document.querySelectorAll('[data-act]')].find((e) => e.dataset.act === focus[0] && e.dataset.id === focus[1])?.focus({ preventScroll: true });
+}
+
+/* ---------- forms ---------- */
+const dlg = $('#dlg');
+function openForm(html, onSubmit) {
+  dlg.innerHTML = `<form method="dialog">${html}</form>`;
+  dlg.querySelector('form').onsubmit = (e) => { e.preventDefault(); if (onSubmit(Object.fromEntries(new FormData(e.target))) !== false) dlg.close(); };
+  dlg.showModal();
+}
+const buttons = (extra = '') => `<div class="acts">${extra}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn go">Save</button></div>`;
+function itemForm(id) {
+  const now = new Date(), it = S.items?.[id] || { kind: 'appt', title: '', date: key(now), time: `${pad(Math.min(23, now.getHours() + 1))}:00`, link: '' };
+  const opt = (v, t) => `<option value="${v}" ${it.kind === v ? 'selected' : ''}>${t}</option>`;
+  openForm(`<h2>${id ? 'Edit' : 'Add to your day'}</h2>
+<label>Type<select name="kind" id="f-kind">${opt('appt', 'Appointment')}${opt('med', 'Medication')}${opt('task', 'Assignment or task')}</select></label>
+<label>What is it?<input name="title" id="f-title" required maxlength="80" value="${esc(it.title)}"></label>
+<label class="ck"><input type="checkbox" name="daily" id="f-daily" ${it.daily ? 'checked' : ''}>Repeats every day</label>
+<label id="l-date" ${it.daily ? 'hidden' : ''}>Date<input type="date" name="date" id="f-date" value="${esc(it.date || key(now))}"></label>
+<label>Time<input type="time" name="time" id="f-time" required value="${esc(it.time)}"></label>
+<label id="l-link" ${it.kind === 'appt' ? '' : 'hidden'}>Meeting link (optional)<input name="link" id="f-link" inputmode="url" value="${esc(it.link)}"></label>
+<div class="err" role="alert"></div>
+${id && it.kind === 'appt' && !it.daily ? `<button type="button" class="btn" data-act="ics" data-id="${esc(id)}">Add to phone calendar with alerts</button>` : ''}
+${buttons(id ? `<button type="button" class="btn" data-act="delete" data-id="${esc(id)}">Delete</button>` : '')}`, (f) => {
+    const daily = !!f.daily, title = f.title.trim(), err = (t) => { dlg.querySelector('.err').textContent = t; return false; };
+    if (!title) return err('Give it a name.');
+    if (!daily && !f.date) return err('Pick a date.');
+    if (f.kind === 'appt' && f.link && !safeUrl(f.link)) return err('That link does not look right.');
+    const nid = id || crypto.randomUUID();
+    save(['items', nid], { kind: f.kind, title, daily, date: daily ? '' : f.date, time: f.time, link: f.kind === 'appt' ? f.link.trim() : '' });
+    if (!id && f.kind === 'appt' && !daily) setTimeout(() => openForm(`<h2>Saved. Want alerts?</h2><p>This puts it in your phone’s calendar, with alerts one hour and 10 minutes before.</p><div class="acts"><button type="button" class="btn" data-act="close">Not now</button><button type="button" class="btn go" data-act="ics" data-id="${nid}">Add alerts</button></div>`, () => {}));
+  });
+  $('#f-kind').onchange = (e) => { $('#l-link').hidden = e.target.value !== 'appt'; if (!id) { $('#f-daily').checked = e.target.value === 'med'; $('#f-daily').onchange(); } };
+  $('#f-daily').onchange = () => { $('#l-date').hidden = $('#f-daily').checked; };
+}
+function ics(id) {
+  const it = S.items[id], at = parse(it.date, it.time), st = (d) => key(d).replace(/-/g, '') + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+  const t = (s) => String(s).replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n'), url = safeUrl(it.link || '');
+  const alarm = (m) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(it.title), `TRIGGER:-PT${m}M`, 'END:VALARM'];
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fields HQ//EN', 'BEGIN:VEVENT', `UID:${id}@fields-hq`, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART:' + st(at), 'DTEND:' + st(new Date(+at + 3600000)), 'SUMMARY:' + t(it.title), ...(url ? ['URL:' + url] : []), ...alarm(60), ...alarm(10), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = 'appointment.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const ACT = {
+  view(id) { view = id; render(); scrollTo(0, 0); },
+  add() { itemForm(); }, edit(id) { itemForm(id); }, close() { dlg.close(); },
+  ics(id) { ics(id); dlg.close(); },
+  delete(id) { if (confirm('Delete this for good?')) { save(['items', id], undefined); dlg.close(); } },
+  done(id) { const it = { ...S.items[id], id }, d = key(new Date()); save(['done', doneKey(it, d), id], !isDone(it, d)); },
+  step(id) { const [f, n] = id.split(':'), d = key(new Date()), v = H(d)[f]; save(['health', d, f], v === undefined && f !== 'water' ? (n > 0 ? 7 : 0) : Math.min(f === 'water' ? 30 : 16, Math.max(0, (v || 0) + +n))); },
+  workout() { const d = key(new Date()); save(['health', d, 'workout'], !H(d).workout); },
+  weight() { const d = key(new Date()); openForm(`<h2>Log weight</h2><label>Pounds<input name="w" id="f-w" type="number" inputmode="decimal" step="0.1" min="50" max="900" required value="${esc(H(d).weight ?? '')}"></label>${buttons()}`, (f) => save(['health', d, 'weight'], +f.w)); },
+  settings() {
+    openForm(`<h2>Settings</h2><label>Your first name<input name="name" id="f-name" maxlength="30" value="${esc(S.name)}"></label>
+<label>Name for your nightly tracker<input name="nightName" id="f-night" maxlength="30" value="${esc(S.nightName)}"></label>
+<label>Link to its app (optional)<input name="nightUrl" id="f-nurl" inputmode="url" value="${esc(S.nightUrl)}"></label><div class="err" role="alert"></div>${buttons(cloud ? '<button type="button" class="btn" data-act="signout">Sign out</button>' : '')}`, (f) => {
+      if (f.nightUrl && !safeUrl(f.nightUrl)) { dlg.querySelector('.err').textContent = 'That link does not look right.'; return false; }
+      for (const k of ['name', 'nightName', 'nightUrl']) if (f[k].trim() !== (S[k] || '')) save([k], f[k].trim());
+    });
+  },
+  signout() { dlg.close(); cloud.signOut(); }
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act]?.(b.dataset.id); });
+
+/* ---------- login and sync ---------- */
+function message(t) { $('#root').innerHTML = `<div class="login"><form><h1 class="slab">Fields HQ</h1><p>${esc(t)}</p><button type="button" class="btn go" onclick="location.reload()">Try again</button></form></div>`; }
+function login(fb) {
+  ready = false; S = blank();
+  $('#root').innerHTML = `<div class="login"><form><h1 class="slab">Fields HQ</h1><label>Email<input type="email" id="l-email" autocomplete="username" required></label><label>Password<input type="password" id="l-pass" autocomplete="current-password" required></label><div class="err" role="alert"></div><button class="btn go">Sign in</button><button type="button" class="btn" id="l-reset">Forgot password</button></form></div>`;
+  const err = (t) => { $('.login .err').textContent = t; };
+  $('.login form').onsubmit = async (e) => { e.preventDefault(); err(''); try { await fb.signIn($('#l-email').value, $('#l-pass').value); } catch (x) { err(/network/.test(x.code) ? 'No connection. Try again.' : /too-many/.test(x.code) ? 'Too many tries. Wait a few minutes.' : 'That email or password did not work.'); } };
+  $('#l-reset').onclick = async () => { if (!$('#l-email').value) return err('Type your email first.'); try { await fb.reset($('#l-email').value); err('If that email has an account, a reset link is on its way.'); } catch { err('Could not send that. Try again.'); } };
+}
+async function connect(cfg) {
+  const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map((m) => import(`${base}firebase-${m}.js`)));
+  const app = A.initializeApp(cfg), auth = U.getAuth(app), db = F.getFirestore(app);
+  let stop = null, ref = null;
+  const fb = {
+    signIn: (e, p) => U.signInWithEmailAndPassword(auth, e, p), reset: (e) => U.sendPasswordResetEmail(auth, e), signOut: () => U.signOut(auth),
+    write: (path, v) => F.updateDoc(ref, new F.FieldPath(...path), v === undefined ? F.deleteField() : v)
+  };
+  U.onAuthStateChanged(auth, async (u) => {
+    stop?.(); stop = null; user = u;
+    if (!u) { cloud = null; return login(fb); }
+    cloud = fb; ref = F.doc(db, 'hubs', u.uid);
+    try {
+      if (!(await F.getDoc(ref)).exists()) { await F.setDoc(ref, readLocal()); try { localStorage.removeItem(LOCAL); } catch {} }
+      stop = F.onSnapshot(ref, (s) => { S = { ...blank(), ...s.data() }; ready = true; render(); }, () => { ready = false; message('Your data could not be opened. Check that the rules in Firebase have your user ID.'); });
+    } catch { ready = false; message('Your data could not be opened. Check your connection, and that the rules in Firebase have your user ID.'); }
+  });
+}
+const cfg = window.FIREBASE_CONFIG;
+if (cfg?.apiKey && cfg?.projectId) connect(cfg).catch(() => message('Could not reach Firebase. Check your connection.'));
+else { S = readLocal(); ready = true; render(); }
+setInterval(render, 30000);
+addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+matchMedia('(min-width:900px)').addEventListener('change', render);
+</script>
+</body>
+</html>
