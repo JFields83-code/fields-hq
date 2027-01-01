@@ -38,6 +38,14 @@ h2{font-size:1.2rem;font-weight:700}
 .what{font-size:1.25rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .left{font-size:.95rem;color:#d8cfc6}
 .late{margin-top:.7rem;padding-top:.7rem;border-top:1px solid #4a4142;font-size:.95rem;color:#ffd27a;font-weight:600}
+.wt .now{display:flex;align-items:baseline;gap:.5rem;font-size:2.6rem;line-height:1.1}.wt .now small{font:500 1rem Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--mute)}
+.wt .say{font-weight:700;font-size:1.1rem;margin-top:.35rem}.wt .chg{font-weight:600}
+.good{color:#16703a}.bad{color:#b5121a}.flat{color:var(--mute)}
+.bar{height:.8rem;border-radius:1rem;background:#eadfce;overflow:hidden;margin:.8rem 0 .35rem}.bar i{display:block;height:100%;background:#16703a;border-radius:1rem}
+.wt .row small{color:var(--mute);font-size:.92rem}
+.wt svg{display:block;width:100%;height:auto;margin-top:.8rem}
+.late.also{color:#d8cfc6;font-weight:500}
+.note.row{padding:.6rem .7rem .6rem 1rem}.note .btn{background:#fff}
 .btn{flex:none;min-height:44px;padding:0 1.2rem;border:0;border-radius:3rem;background:var(--sand);font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
 .btn.go{background:#d01f26;color:#fff;font-weight:700;min-height:48px}
 .btn.on{background:var(--red);color:#fff}
@@ -112,7 +120,7 @@ label.ck input{width:1.5rem;min-height:1.5rem;accent-color:var(--red)}
 .item .plain{flex:1;min-height:3.2rem;padding:.35rem 0;display:flex;align-items:center;gap:.8rem;font-weight:500}
 .item .plain b{font-weight:500;overflow-wrap:anywhere}
 textarea{width:100%;min-height:5rem;font:inherit;font-size:16px;border:1px solid #b09f8b;border-radius:.8rem;padding:.7rem}
-@media(max-width:899px){[data-view=calendar] .side{display:none}[data-view=calendar] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=home] .hl,[data-view=health] .hm,[data-view=health] .side{display:none}[data-view=health] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=health] .hl h2{font:700 2.2rem/1.2 'Zilla Slab',Georgia,serif}}
+@media(max-width:899px){[data-view=calendar] .side{display:none}[data-view=calendar] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=home] .hl,[data-view=health] .hm,[data-view=health] .side{display:none}[data-view=health] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=health] .hl:not(.wt) h2{font:700 2.2rem/1.2 'Zilla Slab',Georgia,serif}}
 @media(min-width:900px){
 html{font-size:clamp(13px,1.18vw,30px)}
 .app{display:grid;grid-template-columns:43% 57%;min-height:100vh}
@@ -130,7 +138,7 @@ html{font-size:clamp(13px,1.18vw,30px)}
 .links span{width:4.7rem;height:4.7rem;background:var(--red);color:#fff}.links svg{width:2.2rem;height:2.2rem}
 .links>:nth-child(even) span{background:var(--gold);color:var(--ink)}
 .chips .btn{flex:1 0 28%;min-height:2.8rem}
-.today{grid-column:1}.fun{grid-column:1}.hl{grid-column:2;grid-row:var(--r)/span 2}
+.today{grid-column:1}.fun{grid-column:1}.hl{grid-column:2;grid-row:var(--r)/span 3}.hl.wt{grid-column:1;grid-row:auto}
 .h{min-height:3.3rem}.hd{min-height:2.4rem}
 .step button:not(.btn),.more{width:max(44px,2.4rem);height:max(44px,2.4rem)}
 .week{padding-bottom:.6rem}.week div{height:3.9rem}
@@ -169,7 +177,7 @@ const LINKS = [
   ['Gmail', 'https://mail.google.com', 'M3 6h18v12H3zM3 7l9 7 9-7'],
   ['FSU', 'https://fsuengage.uncfsu.edu/dashboard', 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6'],
   ['Claude', 'https://claude.ai', 'M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5'],
-  ['Report', 'https://jfields83-code.github.io/fields-field-report', 'M4 20V10M10 20V4M16 20v-8M21 20H3'],
+  ['Report', 'https://jfields83-code.github.io/fields-field-report', 'M4 20C2.500 11 11 2.500 20 4C21.500 13 13 21.500 4 20zM9 15l6-6M9.500 12.500l2 2M11 11l2 2M12.500 9.500l2 2'],
   ['Family', 'https://jfields83-code.github.io/fields-family-hub/family_calendar.html', 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6'],
   ['USAJobs', 'https://www.usajobs.gov', 'M5 21V4M5 5h14l-3 4 3 4H5'],
   ['Indeed', 'https://www.indeed.com', 'M3 8h18v11H3zM9 8V5h6v3M3 13h18'],
@@ -180,7 +188,7 @@ const FUN = [['Scores', 'https://www.espn.com'], ['YouTube', 'https://www.youtub
 
 /* ---------- saving ---------- */
 const LOCAL = 'fields-hq-v1';
-const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {}, fam: {}, famPending: {}, phone: null });
+const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {}, fam: {}, famPending: {}, phone: null, weightGoal: null });
 let S = blank(), view = 'home', cloud = null, user = null, ready = false, loadError = '';
 const readLocal = () => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(LOCAL) || '{}') }; } catch { return blank(); } };
 function toast(t) { $('#toast').textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => { $('#toast').textContent = ''; }, 3500); }
@@ -280,7 +288,7 @@ function readPhone(text) {
 let hidden = {};
 function dayEvents(d) {
   const seen = new Set(), all = [...Object.entries(S.items || {}).filter(([, it]) => occurs(it, d)).map(([id, it]) => ({ ...it, id, src: 'mine', me: true })), ...famOn(d), ...phoneOn(d)];
-  return all.filter((e) => { const k = e.title.trim().toLowerCase() + (e.allDay ? 'all' : e.time); if (e.ext && seen.has(k)) return false; seen.add(k); return true; })
+  return all.filter((e) => { const k = (e.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') || e.title) + '|' + (e.allDay ? 'all' : e.time); if (e.ext && seen.has(k)) return false; seen.add(k); return true; })
     .map((e) => { const x = { ...e, day: d, at: parse(d, e.time || '00:00'), done: isDone(e, d) }; if (e.ext) EXT[e.id] = x; return x; })
     .sort((a, b) => (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || a.at - b.at);
 }
@@ -298,10 +306,16 @@ function pickNext(now, all) {
   if (appt) return { it: appt, kicker: appt.at <= now ? 'Happening now' : 'Next appointment', late };
   const ob = list.find((i) => i.kind !== 'appt' && !i.done);
   if (ob) return { it: ob, kicker: ob.at < now ? 'Overdue' : 'No more appointments. Next up', late: late.filter((i) => i.id !== ob.id) };
-  for (let n = 1; n <= 45; n++) {
-    const day1 = dayEvents(key(addDays(now, n))).filter((i) => i.me && !i.allDay && !i.daily && !i.done), it = day1.find((i) => i.kind === 'appt') || day1[0];
-    if (it) return { it, kicker: 'Clear today. Coming up ' + day(it.at), later: true, late: [] };
+  // Nothing left today: tomorrow's appointment, else whatever comes first tomorrow, else the next dated event.
+  const line = (i, d) => `${d ? day(i.at) + ', ' : ''}${time(i.time)}, ${i.title}`;
+  const tom = dayEvents(key(addDays(now, 1))).filter((i) => i.me && !i.allDay && !i.done), lead = tom.find((i) => i.kind === 'appt') || tom[0];
+  let ahead = null;
+  for (let n = 2; n <= 45 && !ahead && lead?.kind !== 'appt'; n++) {
+    const list2 = dayEvents(key(addDays(now, n))).filter((i) => i.me && !i.allDay && !i.daily && !i.done);
+    ahead = list2.find((i) => i.kind === 'appt') || (lead ? null : list2[0]) || null;
   }
+  if (lead) return { it: lead, kicker: 'Clear today. Up first tomorrow'.replace('first', lead === tom[0] ? 'first' : 'next'), later: true, late: [], also: lead !== tom[0] ? 'First: ' + line(tom[0]) : ahead ? 'Next appointment: ' + line(ahead, true) : '' };
+  if (ahead) return { it: ahead, kicker: 'Clear today. Coming up ' + day(ahead.at), later: true, late: [] };
   return { late: [] };
 }
 
@@ -314,17 +328,69 @@ function streak(now) {
 }
 const hrs = (v) => v === undefined ? 'Not logged' : `${v} hour${v === 1 ? '' : 's'}`;
 
+/* ---------- weight ---------- */
+const weights = () => Object.entries(S.health || {}).filter(([k, h]) => YMD.test(k) && h?.weight > 0).map(([k, h]) => [k, h.weight]).sort((a, b) => a[0].localeCompare(b[0]));
+const r1 = (n) => Math.round(n * 10) / 10;
+const SAY = {
+  good: ['The work is showing.', 'That’s what I’m talking about. Keep going.', 'Right direction. Do it again today.', 'You earned that one.', 'Proof it’s working.', 'Keep stacking days like this.', 'That’s discipline paying off.'],
+  bad: ['Wrong direction. Tighten it up today.', 'Not the number you wanted. Go change it.', 'You know what to fix. Start with the next choice.', 'This is the wake-up call. Get back on plan.', 'The goal didn’t move. Get back after it.', 'One bad number. Don’t make it two.', 'No excuses today. Get your steps in.'],
+  flat: ['Holding steady. Push a little today.', 'No change yet. Stay consistent.', 'Steady. Now give it a nudge.']
+};
+// The newest weight against the one before it. Very fast changes either way get a health check, not a cheer.
+function weightNote() {
+  const w = weights(); if (!w.length) return null;
+  const [d, now] = w[w.length - 1], g = S.weightGoal, out = { d, now, w, g };
+  if (g) { const dir = g.goal < g.start ? 1 : -1, span = Math.abs(g.start - g.goal) || 1; out.left = r1(Math.max(0, (now - g.goal) * dir)); out.pct = Math.min(100, Math.max(0, (g.start - now) * dir / span * 100)); out.moved = r1((g.start - now) * dir); }
+  if (w.length > 1) {
+    const [pd, prev] = w[w.length - 2], diff = r1(now - prev), pick = (k) => SAY[k][Math.abs(daysBetween('2027-01-01', d)) % SAY[k].length];
+    out.prev = pd; out.diff = diff;
+    const wk = w.filter(([k]) => { const n = daysBetween(k, d); return n >= 6 && n <= 14; }).pop(), fast = Math.abs(diff) >= 5 && daysBetween(pd, d) <= 4 || wk && Math.abs(now - wk[1]) / daysBetween(wk[0], d) * 7 > 3.5;
+    out.kind = Math.abs(diff) < .3 ? 'flat' : !g ? 'flat' : (diff < 0) === (g.goal < g.start) ? 'good' : 'bad';
+    out.say = fast ? 'That’s a fast change. Recheck the scale, and call your care team if it’s real.' : g ? pick(out.kind) : 'Set a goal to track your progress.';
+    if (fast) out.kind = 'flat';
+  } else out.say = g ? 'Day one. This is your starting line.' : 'Set a goal to track your progress.';
+  if (g && out.left === 0 && !/fast change/.test(out.say)) { out.kind = 'good'; out.say = 'You hit your goal. Be proud of that.'; }
+  return out;
+}
+function weightCard() {
+  const n = weightNote(), b = '<div class="step"><button class="btn" data-act="goal">' + (S.weightGoal ? 'Goal' : 'Set goal') + '</button><button class="btn on" data-act="weight">Log weight</button></div>';
+  const head = `<div class="hd"><h2>Weight</h2>${b}</div>`;
+  if (!n) return `<section class="hl wt">${head}<div class="empty">No weight logged yet.</div></section>`;
+  const pts = n.w.filter(([k]) => daysBetween(k, n.d) <= 90); let chart = '';
+  if (pts.length > 1) {
+    const g = n.g?.goal, v = pts.map((p) => p[1]), near = g && Math.abs(g - n.now) < 15 ? [g] : [], lo = Math.min(...v, ...near) - 1, hi = Math.max(...v, ...near) + 1, span = daysBetween(pts[0][0], n.d) || 1;
+    const X = (k) => 6 + daysBetween(pts[0][0], k) / span * 308, Y = (y) => 6 + (hi - y) / (hi - lo) * 62, [ex, ey] = [X(n.d), Y(n.now)];
+    chart = `<svg viewBox="0 0 320 90" role="img" aria-label="Weight from ${pts[0][1]} to ${n.now} pounds since ${day(mid(pts[0][0]))}">${near.length ? `<path d="M6 ${Y(g)}H314" stroke="#16703a" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}<path d="M${pts.map(([k, y]) => X(k).toFixed(1) + ' ' + Y(y).toFixed(1)).join('L')}" fill="none" stroke="#171314" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="4.5" fill="#c4161c"/><text x="6" y="86" font-size="11" fill="#655a54">${day(mid(pts[0][0]))}</text><text x="314" y="86" font-size="11" fill="#655a54" text-anchor="end">${day(mid(n.d))}</text></svg>`;
+  }
+  const chg = n.diff === undefined ? '' : `<div class="chg ${n.kind}">${n.diff < 0 ? '▼ Down ' + -n.diff : n.diff > 0 ? '▲ Up ' + n.diff : 'No change'}${n.diff ? ' lb' : ''} since ${day(mid(n.prev))}</div>`;
+  return `<section class="hl wt">${head}<div class="now slab">${n.now}<small>lb, ${day(mid(n.d))}</small></div>${chg}<div class="say ${n.kind || ''}">${n.say}</div>
+${n.g ? `<div class="bar" role="img" aria-label="${Math.round(n.pct)} percent of the way to your goal"><i style="width:${n.pct}%"></i></div><div class="row"><small>${n.left ? n.left + ' lb to go' : 'Goal reached'}${n.moved > 0 ? `, ${n.moved} lb ${n.g.goal < n.g.start ? 'down' : 'up'} so far` : ''}</small><small>Goal: ${n.g.goal} lb</small></div>` : ''}${chart}</section>`;
+}
+// Asks before saving a number that is far from the last one, such as a mistyped digit.
+function saneWeight(w, d, from) {
+  const last = weights().filter(([k]) => k <= d).pop()?.[1];
+  return !last || Math.abs(w - last) / last < .08 || confirm(`${from} ${w} lb, but your last weight was ${last} lb. Save ${w}?`);
+}
+
 /* ---------- drawing the page ---------- */
+// One new message a day for each part of the day. Edit the words freely.
+const CHEERS = [
+  ["Let’s get after it", "Own the morning", "Start strong", "Make today count", "Rise and build", "Win the first hour", "Bring the energy", "Today is yours", "Set the tone", "Go get it", "Show up ready", "First things first", "Fresh start", "Aim high today", "Do the work", "Build momentum", "Wake up and win", "Take the first step", "Be great today", "Start with purpose", "Make it happen", "Lead with effort", "Dream big, start now", "No wasted days", "Get better today", "Trust your work", "Raise the bar", "Choose progress", "Move with purpose", "Attack the day", "Bet on yourself"],
+  ["Keep it moving", "Stay locked in", "Halfway is no finish", "Keep stacking wins", "Stay on it", "Push through", "Keep building", "One more step", "Stay hungry", "Keep your pace", "Eyes on the goal", "Don’t coast", "Progress over perfect", "Stay the course", "Keep showing up", "Finish what you start", "Dig a little deeper", "You’ve got this", "Keep the momentum", "Focus wins", "Small wins add up", "Make the next hour count", "Stay steady", "Effort pays off", "Keep climbing", "Stay sharp", "Turn it up", "Do the next thing", "Keep going", "Still plenty of day left", "Work the plan"],
+  ["Finish strong", "Close it out right", "Be proud of today", "You earned this rest", "Rest up, rise ready", "Look how far you’ve come", "End on a win", "Good work today", "Recharge tonight", "Tomorrow starts now", "Wrap it up strong", "Rest is progress", "Leave it all done", "Set up tomorrow", "Breathe, you did it", "Count your wins", "Well done today", "Wind down proud", "One day stronger", "Reset and recharge", "Let today be enough", "Sleep well, dream big", "Another day better", "Strong to the end", "Take the win", "Plan it, then rest", "Give yourself credit", "Quiet the noise", "Protect your rest", "Tonight, recover", "Be ready for tomorrow"]
+];
 function scene(now) {
   const h = now.getHours(), p = h >= 4 && h < 12 ? 0 : h >= 12 && h < 18 ? 1 : 2;
   const c = [
     ['Let’s get after it', '#ffd050', '#e2321f', '#fff0b8', .34, '#fff3cf', '#a3141a', '#6f0d13', '#171314'],
     ['Keep it moving', '#7ccbf0', '#fff0c0', '#ffffff', .38, '#f9b92f', '#c4161c', '#8f1118', '#171314'],
     ['Finish strong', '#2a1a30', '#c2262b', '#ffb05c', .12, '#f8d37e', '#7a1019', '#450a11', '#ffffff']][p];
+  // After midnight it is still last night's message until 4 AM.
+  const on = addDays(now, h < 4 ? -1 : 0), cheer = CHEERS[p][Math.round(Date.UTC(on.getFullYear(), on.getMonth(), on.getDate()) / 86400000) % CHEERS[p].length];
   let rays = '';
   for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9, b = a + Math.PI / 18, f = (g, t, o) => (o + 900 * g(t)).toFixed(0); rays += `M328 192L${f(Math.cos, a, 328)} ${f(Math.sin, a, 192)}L${f(Math.cos, b, 328)} ${f(Math.sin, b, 192)}Z`; }
   const wide = matchMedia('(min-width:900px)').matches;
-  return { cheer: c[0], ink: c[8], svg: `<svg viewBox="0 0 390 ${wide ? 510 : 330}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c[1]}"/><stop offset="${wide ? .68 : 1}" stop-color="${c[2]}"/></linearGradient></defs><rect width="390" height="510" fill="url(#g)"/><g transform="translate(0 ${wide ? 62 : 0})"><path d="${rays}" fill="${c[3]}" opacity="${c[4]}"/><circle cx="328" cy="192" r="45" fill="${c[5]}"/><path d="M0 226C50 196 88 210 128 224s78-30 122-26 92 30 140 6v306H0z" fill="${c[6]}"/><path d="M0 252C70 226 120 254 180 250s130-34 210-8v268H0z" fill="${wide ? '#171314' : c[7]}"/></g></svg>` };
+  return { cheer, ink: c[8], svg: `<svg viewBox="0 0 390 ${wide ? 510 : 330}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${c[1]}"/><stop offset="${wide ? .68 : 1}" stop-color="${c[2]}"/></linearGradient></defs><rect width="390" height="510" fill="url(#g)"/><g transform="translate(0 ${wide ? 62 : 0})"><path d="${rays}" fill="${c[3]}" opacity="${c[4]}"/><circle cx="328" cy="192" r="45" fill="${c[5]}"/><path d="M0 226C50 196 88 210 128 224s78-30 122-26 92 30 140 6v306H0z" fill="${c[6]}"/><path d="M0 252C70 226 120 254 180 250s130-34 210-8v268H0z" fill="${wide ? '#171314' : c[7]}"/></g></svg>` };
 }
 function nextCard(now, n) {
   const st = '<div class="stripes" aria-hidden="true"><i></i><i></i></div>';
@@ -332,7 +398,7 @@ function nextCard(now, n) {
   const [t, ap] = clock(n.it.at), url = safeUrl(n.it.link || ''), diff = n.it.at - now;
   const left = n.later ? day(n.it.at) : diff > 0 ? 'In ' + gap(diff) : n.it.kind === 'appt' ? 'Started ' + gap(-diff) + ' ago' : 'Was due ' + gap(-diff) + ' ago';
   const b = url && n.it.kind === 'appt' && !n.later ? `<a class="btn go" href="${esc(url)}" target="_blank" rel="noopener">Join</a>` : n.later ? `<button class="btn go" data-act="edit" data-id="${esc(n.it.id)}">Details</button>` : `<button class="btn go" data-act="done" data-id="${esc(n.it.id)}:${n.it.day}">Mark done</button>`;
-  return `${st}<div class="in"><div class="k">${esc(n.kicker)}</div><div class="big slab">${t}<small>${ap}</small></div><div class="row"><div><div class="what">${esc(n.it.title)}</div><div class="left">${left}</div></div>${b}</div>${n.late.length ? `<div class="late">Overdue: ${n.late.map((i) => esc(i.title)).join(', ')}</div>` : ''}</div>`;
+  return `${st}<div class="in"><div class="k">${esc(n.kicker)}</div><div class="big slab">${t}<small>${ap}</small></div><div class="row"><div><div class="what">${esc(n.it.title)}</div><div class="left">${left}</div></div>${b}</div>${n.late.length ? `<div class="late">Overdue: ${n.late.map((i) => esc(i.title)).join(', ')}</div>` : n.also ? `<div class="late also">${esc(n.also)}</div>` : ''}</div>`;
 }
 let month = null, sel = null;
 function calendar(now, today, row) {
@@ -364,6 +430,7 @@ function render() {
 <section class="next" aria-label="Next up">${nextCard(now, n)}</section></div>
 <main class="body">
 ${cloud ? '' : '<div class="note wide">Saving on this device only. Connect Firebase to sync your phone and StanbyME.</div>'}
+${S.phone?.at && now - S.phone.at > 86400000 ? `<div class="note row wide hm"><span>iPhone last synced ${day(new Date(S.phone.at))}.</span><button class="btn" data-act="phone">Sync now</button></div>` : ''}
 <nav class="links wide hm" aria-label="Launch">${LINKS.map(([t, u, i]) => u === '#calendar' ? `<button data-act="view" data-id="calendar"><span>${icon(i)}</span>${t}</button>` : `<a href="${u}" target="_blank" rel="noopener"><span>${icon(i)}</span>${t}</a>`).join('')}</nav>
 <section class="hm today"><div class="hd"><h2>${n.it && !n.later ? 'Also today' : 'Today'}</h2><button class="btn" data-act="add">Add</button></div>
 ${others.map(row).join('') || `<div class="empty">${n.it && !n.later ? 'Nothing else today.' : 'Nothing scheduled today.'}</div>`}
@@ -373,11 +440,11 @@ ${n.it && !n.later ? `<div class="item"><button class="tick" data-act="edit" dat
 <div class="week">${week}</div>
 <div class="h"><div>Sleep<b>${hrs(h.sleep)}</b></div>${step('sleep', 'sleep')}</div>
 <div class="h"><div>Water<b>${h.water || 0} of 8 glasses</b></div><div class="step"><button data-act="step" data-id="water:-1" aria-label="Remove a glass">−</button><button data-act="step" data-id="water:1" aria-label="Add a glass">+</button></div></div>
-<div class="h"><div>Weight<b>${h.weight ? h.weight + ' lb' : 'Not logged'}</b></div><button class="btn" data-act="weight">${h.weight ? 'Change' : 'Log weight'}</button></div>
 ${h.steps !== undefined ? `<div class="h"><div>Steps<b>${h.steps.toLocaleString('en-US')}</b></div><small>From iPhone</small></div>` : ''}
 <div class="h"><div>Workout<b>${h.workout ? 'Complete' : 'Not yet'}</b></div><button class="btn ${h.workout ? 'on' : ''}" data-act="workout">${h.workout ? 'Done' : 'Mark done'}</button></div></section>
 <section class="fun hm"><div class="hd"><h2>Unwind</h2><button class="btn wideonly" style="flex:none;min-height:44px" data-act="settings">Settings</button></div><div class="chips">${FUN.map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></section>
 ${view === 'calendar' ? calendar(now, d, row) : ''}
+${weightCard()}
 </main>
 <nav class="tabs" aria-label="Main"><button data-act="view" data-id="home" ${view === 'home' ? 'aria-current="page"' : ''}>Home</button><button data-act="view" data-id="calendar" ${view === 'calendar' ? 'aria-current="page"' : ''}>Calendar</button><button data-act="view" data-id="health" ${view === 'health' ? 'aria-current="page"' : ''}>Health</button><button data-act="settings">Settings</button></nav></div>`;
   if (focus && !$('#dlg').open) [...document.querySelectorAll('[data-act]')].find((e) => e.dataset.act === focus[0] && e.dataset.id === focus[1])?.focus({ preventScroll: true });
@@ -429,9 +496,12 @@ function importPhone(text) {
   const x = readPhone(text), d = key(new Date());
   if (!x.lines) return 'That was not from the Fields HQ shortcut. Run it, then try again.';
   if (x.events.length || /^calendar\|/m.test(text)) save(['phone'], { at: Date.now(), events: x.events.slice(0, 600) });
+  const last = Object.keys(S.health || {}).sort().reverse().map((k) => S.health[k].weight).find(Boolean), near2 = (w) => Math.abs(w - last) / last < .08;
+  if (x.weight && last && !near2(x.weight) && near2(x.weight * 2.20462)) x.weight = Math.round(x.weight * 22.0462) / 10;
+  if (x.weight && !saneWeight(x.weight, d, 'Your iPhone says')) x.weight = 0;
   if (x.weight) save(['health', d, 'weight'], x.weight);
   if (x.steps !== undefined) save(['health', d, 'steps'], x.steps);
-  toast(`Synced ${x.events.length} event${x.events.length === 1 ? '' : 's'}${x.weight ? ', weight' : ''}${x.steps !== undefined ? ', steps' : ''}`);
+  toast(`Synced ${x.events.length} event${x.events.length === 1 ? '' : 's'}${x.weight ? `, weight ${x.weight} lb` : ''}${x.steps !== undefined ? `, ${x.steps.toLocaleString('en-US')} steps` : ''}`);
   return '';
 }
 function phoneForm() {
@@ -458,18 +528,55 @@ const ACT = {
   done(v) { const [id, d] = v.split(':'), it = S.items?.[id] ? { ...S.items[id], id } : { id, ext: true }; save(['done', doneKey(it, d), id], !isDone(it, d)); },
   step(id) { const [f, n] = id.split(':'), d = key(new Date()), v = H(d)[f]; save(['health', d, f], v === undefined && f !== 'water' ? (n > 0 ? 7 : 0) : Math.min(f === 'water' ? 30 : 16, Math.max(0, (v || 0) + +n))); },
   workout() { const d = key(new Date()); save(['health', d, 'workout'], !H(d).workout); },
-  weight() { const d = key(new Date()); openForm(`<h2>Log weight</h2><label>Pounds<input name="w" id="f-w" type="number" inputmode="decimal" step="0.1" min="50" max="900" required value="${esc(H(d).weight ?? '')}"></label>${buttons()}`, (f) => save(['health', d, 'weight'], +f.w)); },
+  weight() {
+    const d = key(new Date());
+    openForm(`<h2>Log weight</h2><label>Pounds<input name="w" id="f-w" type="number" inputmode="decimal" step="0.1" min="50" max="900" required value="${esc(H(d).weight ?? '')}"></label><label>Date<input type="date" name="d" id="f-wd" required max="${d}" value="${d}"></label>${buttons()}`, (f) => {
+      if (!saneWeight(+f.w, f.d, 'You entered')) return false;
+      save(['health', f.d, 'weight'], +f.w); const n = weightNote(); if (n?.d === f.d) toast(n.say);
+    });
+  },
+  goal() {
+    const g = S.weightGoal, now = weights().pop();
+    openForm(`<h2>Weight goal</h2><label>Goal, in pounds<input name="g" id="f-g" type="number" inputmode="decimal" step="0.1" min="90" max="600" required value="${esc(g?.goal ?? '')}"></label><label>Starting weight<input name="s" id="f-s" type="number" inputmode="decimal" step="0.1" min="50" max="900" required value="${esc(g?.start ?? now?.[1] ?? '')}"></label><div class="err" role="alert"></div>${buttons(g ? '<button type="button" class="btn" data-act="nogoal">Remove goal</button>' : '')}`, (f) => {
+      if (+f.g === +f.s) { dlg.querySelector('.err').textContent = 'Your goal and starting weight are the same.'; return false; }
+      save(['weightGoal'], { goal: +f.g, start: +f.s });
+    });
+  },
+  nogoal() { save(['weightGoal'], null); dlg.close(); },
   settings() {
     openForm(`<h2>Settings</h2><label>Your first name<input name="name" id="f-name" maxlength="30" value="${esc(S.name)}"></label>
 <label>Name for your nightly tracker<input name="nightName" id="f-night" maxlength="30" value="${esc(S.nightName)}"></label>
 <label>Link to its app (optional)<input name="nightUrl" id="f-nurl" inputmode="url" value="${esc(S.nightUrl)}"></label>
 <label>Family Hub database URL<input name="furl" id="f-furl" inputmode="url" autocomplete="off" value="${esc(S.fam?.url || near('fields_family_hub_fb_url'))}"></label>
-<label>Family Sync Key<input name="fkey" id="f-fkey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.fam?.key || near('fields_family_hub_fb_key'))}"></label><div class="err" role="alert"></div>${buttons(cloud ? '<button type="button" class="btn" data-act="signout">Sign out</button>' : '')}`, (f) => {
+<label>Family Sync Key<input name="fkey" id="f-fkey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.fam?.key || near('fields_family_hub_fb_key'))}"></label><div class="err" role="alert"></div>${buttons('<button type="button" class="btn" data-act="backup">Download backup</button><button type="button" class="btn" data-act="restore">Restore backup</button>' + (cloud ? '<button type="button" class="btn" data-act="signout">Sign out</button>' : ''))}`, (f) => {
       if (f.nightUrl && !safeUrl(f.nightUrl)) { dlg.querySelector('.err').textContent = 'That link does not look right.'; return false; }
       const nf = { url: f.furl.trim().replace(/\/+$/, ''), key: f.fkey.trim() };
       if (nf.url !== (S.fam?.url || '') || nf.key !== (S.fam?.key || '')) { save(['fam'], nf); loadFamily(); }
       for (const k of ['name', 'nightName', 'nightUrl']) if (f[k].trim() !== (S[k] || '')) save([k], f[k].trim());
     });
+  },
+  async backup() {
+    const { fam: _, famPending: __, ...data } = S, name = `fields-hq-backup-${key(new Date())}.json`;
+    const file = new File([JSON.stringify({ app: 'fields-hq', saved: new Date().toISOString(), data }, null, 1)], name, { type: 'application/json' });
+    if (/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast('Backup downloaded. Keep it private.');
+  },
+  restore() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.id = 'f-restore'; inp.hidden = true; dlg.append(inp);
+    inp.onchange = async () => {
+      const bad = (m) => { const e = dlg.querySelector('.err'); if (e) e.textContent = m; };
+      let b; try { b = JSON.parse(await inp.files[0].text()); } catch { return bad('That file could not be read.'); }
+      const obj = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, d = obj(b.data), str = (v) => typeof v === 'string' ? v : '';
+      if (b.app !== 'fields-hq' || !b.data) return bad('That is not a Fields HQ backup.');
+      const items = Object.fromEntries(Object.entries(obj(d.items)).filter(([, i]) => i && typeof i.title === 'string' && HM.test(i.time) && (i.daily || YMD.test(i.date))));
+      if (!confirm(`Replace everything in Fields HQ with the backup from ${new Date(b.saved).toLocaleDateString('en-US')}? This cannot be undone.`)) return;
+      const phone = d.phone && Array.isArray(d.phone.events) ? { at: +d.phone.at || 0, events: d.phone.events.filter((e) => e && [e.t, e.s, e.e].every((x) => typeof x === 'string')).map((e) => ({ t: e.t, s: e.s, e: e.e, a: !!e.a, c: str(e.c), u: str(e.u) })) } : null;
+      const next = { ...blank(), name: str(d.name), nightName: str(d.nightName), nightUrl: str(d.nightUrl), items, done: obj(d.done), health: obj(d.health), phone, weightGoal: +obj(d.weightGoal).goal > 0 && +obj(d.weightGoal).start > 0 ? { goal: +d.weightGoal.goal, start: +d.weightGoal.start } : null, fam: S.fam || {}, famPending: S.famPending || {} };
+      try { if (cloud) await cloud.replace(next); else localStorage.setItem(LOCAL, JSON.stringify(next)); } catch { return bad('The backup could not be restored. Nothing was changed.'); }
+      S = next; dlg.close(); render(); toast('Backup restored.');
+    };
+    inp.click();
   },
   signout() { dlg.close(); cloud.signOut(); }
 };
@@ -491,6 +598,7 @@ async function connect(cfg) {
   let stop = null, ref = null;
   const fb = {
     signIn: (e, p) => U.signInWithEmailAndPassword(auth, e, p), reset: (e) => U.sendPasswordResetEmail(auth, e), signOut: () => U.signOut(auth),
+    replace: (v) => F.setDoc(ref, v),
     write: (path, v) => F.updateDoc(ref, new F.FieldPath(...path), v === undefined ? F.deleteField() : v)
   };
   U.onAuthStateChanged(auth, async (u) => {
