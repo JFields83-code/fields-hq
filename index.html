@@ -64,13 +64,13 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
 .h small{font-size:.9rem;color:var(--mute)}
 .h small.st{color:#b5121a;font-weight:700}
 .step{display:flex;gap:.5rem}
-.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);font-size:1.4rem;line-height:1}
+.step button:not(.btn){width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);font-size:1.4rem;line-height:1}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;padding:.2rem 0 1rem;font-size:.82rem;color:var(--mute);text-align:center}
 .week div{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;height:5.6rem}
 .week i{display:block;border-radius:.4rem;background:var(--gold);min-height:4px}
 .week i.n{background:#d9cdbd}
 .week .now i{background:var(--red)}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:3}
 .tabs button{height:3.9rem;border:0;background:none;font-weight:600;color:var(--mute)}
 .tabs [aria-current]{color:#b5121a}
 .note{background:var(--sand);padding:.8rem 1rem;border-radius:1rem;font-size:.92rem}
@@ -89,7 +89,30 @@ label.ck input{width:1.5rem;min-height:1.5rem;accent-color:var(--red)}
 #toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:2rem;padding:.7rem 1.2rem;font-weight:600;z-index:9;max-width:90vw}
 #toast:empty{display:none}
 [hidden]{display:none!important}
-@media(max-width:899px){[data-view=home] .hl,[data-view=health] .hm,[data-view=health] .side{display:none}[data-view=health] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=health] .hl h2{font:700 2.2rem/1.2 'Zilla Slab',Georgia,serif}}
+[data-view=home] .cv,[data-view=health] .cv,[data-view=calendar] .hm,[data-view=calendar] .hl{display:none}
+.cv h2.slab{font-size:2rem;line-height:1.1}
+.cv .hd{flex-wrap:wrap;gap:.5rem}
+.sq{width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);font-size:1.3rem;line-height:1}
+.keys{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .8rem}
+.keys button{min-height:44px;border:1px solid #b09f8b;border-radius:3rem;background:#fff;padding:0 .9rem;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.45rem}
+.keys [aria-pressed=false]{color:var(--mute);text-decoration:line-through;border-style:dashed}
+.src{display:inline-block;flex:none;width:.65rem;height:.65rem;border-radius:50%}
+.mine{background:var(--red)}.fam{background:var(--gold)}.school{background:#1f5fa8}.phone{background:#4a4142}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.dow{text-align:center;font-size:.82rem;font-weight:600;color:var(--mute);padding-bottom:.3rem}
+.grid{border-top:1px solid var(--line)}
+.grid button{border:0;border-bottom:1px solid var(--line);background:none;padding:.3rem 0;min-height:3.4rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;font-weight:600}
+.grid .out{color:#8a7d74;font-weight:400}
+.grid .n{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center}
+.grid .is-today .n{background:var(--ink);color:var(--gold)}
+.grid [aria-pressed=true]{background:var(--sand)}
+.dots{display:flex;gap:.2rem;min-height:.45rem}.dots i{width:.45rem;height:.45rem;border-radius:50%}
+.titles{display:none}
+.agenda{margin-top:1.2rem}
+.item .plain{flex:1;min-height:3.2rem;padding:.35rem 0;display:flex;align-items:center;gap:.8rem;font-weight:500}
+.item .plain b{font-weight:500;overflow-wrap:anywhere}
+textarea{width:100%;min-height:5rem;font:inherit;font-size:16px;border:1px solid #b09f8b;border-radius:.8rem;padding:.7rem}
+@media(max-width:899px){[data-view=calendar] .side{display:none}[data-view=calendar] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=home] .hl,[data-view=health] .hm,[data-view=health] .side{display:none}[data-view=health] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=health] .hl h2{font:700 2.2rem/1.2 'Zilla Slab',Georgia,serif}}
 @media(min-width:900px){
 html{font-size:clamp(13px,1.18vw,30px)}
 .app{display:grid;grid-template-columns:43% 57%;min-height:100vh}
@@ -109,8 +132,13 @@ html{font-size:clamp(13px,1.18vw,30px)}
 .chips .btn{flex:1 0 28%;min-height:2.8rem}
 .today{grid-column:1}.fun{grid-column:1}.hl{grid-column:2;grid-row:var(--r)/span 2}
 .h{min-height:3.3rem}.hd{min-height:2.4rem}
-.step button,.more{width:max(44px,2.4rem);height:max(44px,2.4rem)}
+.step button:not(.btn),.more{width:max(44px,2.4rem);height:max(44px,2.4rem)}
 .week{padding-bottom:.6rem}.week div{height:3.9rem}
+.cv{grid-column:1/-1}.cv h2.slab{font-size:2.4rem}
+.grid button{align-items:stretch;min-height:4.3rem;padding:.2rem .3rem;text-align:left;gap:.1rem}
+.grid .n{width:1.6rem;height:1.6rem;font-size:.9rem}.dots{display:none}
+.titles{display:block}.titles span{display:flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:500;line-height:1.35}
+.titles em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.titles .src{width:.45rem;height:.45rem}
 .tabs{display:none}
 #toast{bottom:2rem}}
 @media(max-width:899px){.wideonly{display:none}}
@@ -146,13 +174,13 @@ const LINKS = [
   ['USAJobs', 'https://www.usajobs.gov', 'M5 21V4M5 5h14l-3 4 3 4H5'],
   ['Indeed', 'https://www.indeed.com', 'M3 8h18v11H3zM9 8V5h6v3M3 13h18'],
   ['GitHub', 'https://github.com/jfields83-code', 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'],
-  ['Calendar', 'https://calendar.google.com', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4']
+  ['Calendar', '#calendar', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4']
 ];
 const FUN = [['Scores', 'https://www.espn.com'], ['YouTube', 'https://www.youtube.com'], ['News', 'https://news.google.com'], ['FanDuel', 'https://www.fanduel.com'], ['PrizePicks', 'https://www.prizepicks.com']];
 
 /* ---------- saving ---------- */
 const LOCAL = 'fields-hq-v1';
-const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {} });
+const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {}, fam: {}, famPending: {}, phone: null });
 let S = blank(), view = 'home', cloud = null, user = null, ready = false, loadError = '';
 const readLocal = () => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(LOCAL) || '{}') }; } catch { return blank(); } };
 function toast(t) { $('#toast').textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => { $('#toast').textContent = ''; }, 3500); }
@@ -166,25 +194,115 @@ function save(path, value) {
   else try { localStorage.setItem(LOCAL, JSON.stringify(S)); } catch { toast('This device would not save that.'); }
 }
 
-/* ---------- today's list ---------- */
-const doneKey = (it, d) => it.daily ? d : it.date;
+/* ---------- events from every source ---------- */
+const mid = (k) => parse(k, '12:00');
+const daysBetween = (a, b) => Math.round((mid(b) - mid(a)) / 86400000);
+const repeats = (it) => it.daily || it.repeat === 'weekly';
+const occurs = (it, d) => it.daily || (it.repeat === 'weekly' ? it.date <= d && (!it.until || d <= it.until) && daysBetween(it.date, d) % 7 === 0 : it.date === d);
+const doneKey = (it, d) => it.ext || repeats(it) ? d : it.date;
 const isDone = (it, d) => !!S.done?.[doneKey(it, d)]?.[it.id];
-function listFor(d) {
-  return Object.entries(S.items || {}).map(([id, it]) => ({ ...it, id }))
-    .filter((it) => it.daily || it.date === d || (it.kind !== 'appt' && it.date < d && !isDone(it, d)))
-    .map((it) => ({ ...it, done: isDone(it, d), at: parse(it.daily ? d : it.date, it.time) }))
-    .sort((a, b) => a.at - b.at);
+const HM = /^([01]\d|2[0-3]):[0-5]\d$/, YMD = /^\d{4}-\d{2}-\d{2}$/;
+const EXT = {};
+
+// Family Hub: read straight from the family's own database, never copied into this one.
+let fam = [], famState = '';
+function famBase() {
+  const u = safeUrl(S.fam?.url || ''), k = S.fam?.key || '';
+  if (!u || !/^[A-Za-z0-9_-]{20,64}$/.test(k)) return '';
+  const h = new URL(u);
+  return h.protocol === 'https:' && /\.(firebaseio\.com|firebasedatabase\.app)$/.test(h.hostname) ? `${h.origin}/hubs/${k}` : '';
 }
-function pickNext(now, list) {
+const vals = (v) => Array.isArray(v) ? v : Object.values(v || {});
+async function loadFamily() {
+  const base = famBase();
+  if (!base) { fam = []; famState = S.fam?.key ? 'The Family Hub address or key does not look right.' : ''; return; }
+  try {
+    const x = await fetch(`${base}/events.json`); if (!x.ok) throw 0;
+    fam = vals(await x.json()).filter((e) => e && YMD.test(e.date)).map((e) => ({ ...e, id: String(e.id), title: String(e.title || 'Family event'), members: vals(e.members), skip: vals(e.skipDates) }));
+    famState = '';
+    for (const id of Object.keys(S.famPending || {})) await pushFamily(id);
+  } catch { famState = 'Could not reach the Family Hub.'; }
+  render();
+}
+function famStarts(e, d) {
+  if (!e.recurring || !e.repeat || e.repeat === 'none') return e.date === d;
+  if (d < e.date || (e.repeatUntil && d > e.repeatUntil) || e.skip.includes(d)) return false;
+  const n = daysBetween(e.date, d), [y, m, dd] = d.split('-').map(Number), [y0, m0, d0] = e.date.split('-').map(Number), same = dd === Math.min(d0, new Date(y, m, 0).getDate());
+  return e.repeat === 'weekly' ? n % 7 === 0 : e.repeat === 'biweekly' ? n % 14 === 0 : e.repeat === 'monthly' ? same : e.repeat === 'yearly' ? same && m === m0 : false;
+}
+function famOn(d) {
+  return fam.filter((e) => {
+    if (e.id.startsWith('hq-') && S.items?.[e.id.slice(3)]) return false;
+    const span = YMD.test(e.endDate || '') ? Math.min(60, Math.max(0, daysBetween(e.date, e.endDate))) : 0;
+    for (let k = 0; k <= span; k++) if (famStarts(e, key(addDays(mid(d), -k)))) return true;
+    return false;
+  }).map((e) => { const timed = !e.allDay && HM.test(e.startTime || ''); return { id: 'f-' + e.id, ext: true, src: 'fam', where: 'Family Hub', title: e.title, kind: 'appt', allDay: !timed, time: timed ? e.startTime : '00:00', me: !e.members.length || e.members.includes('joseph') }; });
+}
+// Sharing: writes only this one event to the Family Hub, or removes it.
+async function pushFamily(id) {
+  const base = famBase(), it = S.items?.[id], on = it && (it.share === 'yes' || it.share === 'busy') && !it.daily;
+  if (!base) return;
+  const e = on ? { id: 'hq-' + id, date: it.date, title: it.share === 'busy' ? 'Joseph: busy' : it.title, notes: '', members: ['joseph'], isCpr: false, allDay: false, startTime: it.time, ...(it.end > it.time ? { endTime: it.end } : {}), repeat: it.repeat === 'weekly' ? 'weekly' : 'none', ...(it.repeat === 'weekly' ? { recurring: true, ...(it.until ? { repeatUntil: it.until } : {}) } : {}), idx: 9999 } : null;
+  try {
+    const x = await fetch(`${base}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ [`events/hq-${id}`]: e, schema: 2, updatedAt: Date.now() }) });
+    if (!x.ok) throw 0;
+    save(['famPending', id], undefined);
+  } catch { toast('Saved here. The family calendar will catch up later.'); }
+}
+
+// iPhone: whatever the shortcut copied last time.
+const hash = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+function phoneOn(d) {
+  return (S.phone?.events || []).filter((e) => e.a ? e.s.slice(0, 10) <= d && d <= e.e.slice(0, 10) : e.s.slice(0, 10) === d).map((e) => {
+    const school = /canvas|fsu|school/i.test(e.c), due = school && (e.a || e.s === e.e);
+    return { id: 'p-' + hash(e.t + e.s), ext: true, src: school ? 'school' : 'phone', where: e.c || 'iPhone calendar', title: e.t, link: e.u, kind: due ? 'task' : 'appt', allDay: e.a && !due, time: e.a ? (due ? '23:59' : '00:00') : e.s.slice(11), me: true };
+  });
+}
+const localStamp = (d) => `${key(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function readPhone(text) {
+  const out = { events: [], lines: 0 };
+  for (const line of text.split(/\r?\n/)) {
+    const p = line.trim().split('|'), num = () => parseFloat((p[1] || '').replace(/,/g, '').replace(/[^\d.]*/, ''));
+    if (p[0] === 'weight' && num() > 0) { out.weight = Math.round(num() * (/kg/i.test(p[1]) ? 2.20462 : 1) * 10) / 10; out.lines++; }
+    else if (p[0] === 'steps' && num() >= 0) { out.steps = Math.round(num()); out.lines++; }
+    else if (p[0] === 'calendar') out.lines++;
+    else if (p[0] === 'event' && p.length >= 6) {
+      const s = new Date(p[1]), e0 = new Date(p[2] || p[1]); if (isNaN(s)) continue;
+      const a = /^(yes|true|1)$/i.test(p[3]); let e = isNaN(e0) ? s : e0;
+      if (a && e > s && e.getHours() + e.getMinutes() === 0) e = new Date(e - 60000);
+      const link = /^https?:/i.test(p[5]) ? safeUrl(p[5]) : '';
+      out.events.push({ t: (p.slice(6).join('|').trim() || 'Untitled').slice(0, 160), s: localStamp(s), e: localStamp(e), a, c: p[4].slice(0, 60), u: link }); out.lines++;
+    }
+  }
+  return out;
+}
+
+let hidden = {};
+function dayEvents(d) {
+  const seen = new Set(), all = [...Object.entries(S.items || {}).filter(([, it]) => occurs(it, d)).map(([id, it]) => ({ ...it, id, src: 'mine', me: true })), ...famOn(d), ...phoneOn(d)];
+  return all.filter((e) => { const k = e.title.trim().toLowerCase() + (e.allDay ? 'all' : e.time); if (e.ext && seen.has(k)) return false; seen.add(k); return true; })
+    .map((e) => { const x = { ...e, day: d, at: parse(d, e.time || '00:00'), done: isDone(e, d) }; if (e.ext) EXT[e.id] = x; return x; })
+    .sort((a, b) => (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || a.at - b.at);
+}
+
+/* ---------- today's list ---------- */
+function listFor(d) {
+  const carried = Object.entries(S.items || {}).map(([id, it]) => ({ ...it, id })).filter((it) => it.kind !== 'appt' && !repeats(it) && it.date < d && !isDone(it, d))
+    .map((it) => ({ ...it, src: 'mine', day: it.date, at: parse(it.date, it.time), done: false }));
+  return [...carried, ...dayEvents(d).filter((e) => e.me)];
+}
+function pickNext(now, all) {
+  const list = all.filter((i) => !i.allDay);
   const appt = list.find((i) => i.kind === 'appt' && !i.done && now - i.at < 30 * 60000);
   const late = list.filter((i) => i.kind !== 'appt' && !i.done && i.at < now);
   if (appt) return { it: appt, kicker: appt.at <= now ? 'Happening now' : 'Next appointment', late };
   const ob = list.find((i) => i.kind !== 'appt' && !i.done);
   if (ob) return { it: ob, kicker: ob.at < now ? 'Overdue' : 'No more appointments. Next up', late: late.filter((i) => i.id !== ob.id) };
-  const today = key(now);
-  const soon = Object.entries(S.items || {}).map(([id, it]) => ({ ...it, id })).filter((i) => !i.daily && i.date > today && !isDone(i, today))
-    .map((i) => ({ ...i, at: parse(i.date, i.time) })).sort((a, b) => (a.kind !== 'appt') - (b.kind !== 'appt') || a.at - b.at)[0];
-  return soon ? { it: soon, kicker: 'Clear today. Coming up ' + day(soon.at), later: true, late: [] } : { late: [] };
+  for (let n = 1; n <= 45; n++) {
+    const day1 = dayEvents(key(addDays(now, n))).filter((i) => i.me && !i.allDay && !i.daily && !i.done), it = day1.find((i) => i.kind === 'appt') || day1[0];
+    if (it) return { it, kicker: 'Clear today. Coming up ' + day(it.at), later: true, late: [] };
+  }
+  return { late: [] };
 }
 
 /* ---------- health ---------- */
@@ -213,13 +331,30 @@ function nextCard(now, n) {
   if (!n.it) return `${st}<div class="in"><div class="k">Nothing on the board</div><div class="big words slab">You’re clear</div><div class="row"><div class="left">Add your next appointment or task.</div><button class="btn go" data-act="add">Add</button></div></div>`;
   const [t, ap] = clock(n.it.at), url = safeUrl(n.it.link || ''), diff = n.it.at - now;
   const left = n.later ? day(n.it.at) : diff > 0 ? 'In ' + gap(diff) : n.it.kind === 'appt' ? 'Started ' + gap(-diff) + ' ago' : 'Was due ' + gap(-diff) + ' ago';
-  const b = url && n.it.kind === 'appt' ? `<a class="btn go" href="${esc(url)}" target="_blank" rel="noopener">Join</a>` : n.later ? `<button class="btn go" data-act="edit" data-id="${esc(n.it.id)}">Details</button>` : `<button class="btn go" data-act="done" data-id="${esc(n.it.id)}">Mark done</button>`;
+  const b = url && n.it.kind === 'appt' && !n.later ? `<a class="btn go" href="${esc(url)}" target="_blank" rel="noopener">Join</a>` : n.later ? `<button class="btn go" data-act="edit" data-id="${esc(n.it.id)}">Details</button>` : `<button class="btn go" data-act="done" data-id="${esc(n.it.id)}:${n.it.day}">Mark done</button>`;
   return `${st}<div class="in"><div class="k">${esc(n.kicker)}</div><div class="big slab">${t}<small>${ap}</small></div><div class="row"><div><div class="what">${esc(n.it.title)}</div><div class="left">${left}</div></div>${b}</div>${n.late.length ? `<div class="late">Overdue: ${n.late.map((i) => esc(i.title)).join(', ')}</div>` : ''}</div>`;
+}
+let month = null, sel = null;
+function calendar(now, today, row) {
+  month ??= new Date(now.getFullYear(), now.getMonth(), 1); sel ??= today;
+  const first = addDays(month, -month.getDay()), weeks = Math.ceil((month.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7);
+  const show = (k) => dayEvents(k).filter((e) => !hidden[e.src]);
+  const cells = Array.from({ length: weeks * 7 }, (_, i) => { const x = addDays(first, i), k = key(x), ev = show(k).filter((e) => !e.daily);
+    return `<button data-act="day" data-id="${k}" aria-pressed="${k === sel}" aria-label="${day(x)}, ${ev.length} event${ev.length === 1 ? '' : 's'}" class="${x.getMonth() !== month.getMonth() ? 'out' : ''} ${k === today ? 'is-today' : ''}"><span class="n">${x.getDate()}</span><span class="dots">${ev.slice(0, 4).map((e) => `<i class="${e.src}"></i>`).join('')}</span><span class="titles">${ev.slice(0, ev.length > 3 ? 2 : 3).map((e) => `<span><i class="src ${e.src}"></i><em>${esc(e.title)}</em></span>`).join('')}${ev.length > 3 ? `<span><em>+${ev.length - 2} more</em></span>` : ''}</span></button>`; }).join('');
+  const names = [['mine', 'Mine'], ['fam', 'Family'], ['school', 'School'], ['phone', 'iPhone']], ago = S.phone?.at ? new Date(S.phone.at) : null;
+  return `<section class="cv"><div class="hd"><h2 class="slab">${month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h2><div class="step"><button class="sq" data-act="month" data-id="-1" aria-label="Previous month">‹</button><button class="btn" data-act="month" data-id="0">Today</button><button class="sq" data-act="month" data-id="1" aria-label="Next month">›</button></div></div>
+<div class="keys">${names.map(([k, t]) => `<button data-act="hide" data-id="${k}" aria-pressed="${!hidden[k]}"><i class="src ${k}"></i>${t}</button>`).join('')}</div>
+<div class="dow">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((x) => `<span>${x}</span>`).join('')}</div><div class="grid">${cells}</div>
+<div class="agenda"><div class="hd"><h2>${day(mid(sel))}</h2><div class="step"><button class="btn wideonly" data-act="view" data-id="home">Home</button><button class="btn" data-act="phone">iPhone sync</button><button class="btn on" data-act="add" data-id="${sel}">Add</button></div></div>${show(sel).map(row).join('') || '<div class="empty">Nothing on this day.</div>'}</div>
+<p class="empty">${famState ? esc(famState) + ' ' : !S.fam?.key ? 'Connect the Family Hub in Settings. ' : ''}${ago ? 'iPhone last synced ' + day(ago) + ', ' + clock(ago).join(' ') + '.' : 'iPhone calendar not synced yet.'}</p></section>`;
 }
 function render() {
   if (!ready) return;
   const now = new Date(), d = key(now), sc = scene(now), list = listFor(d), n = pickNext(now, list), h = H(d), sk = streak(now);
-  const others = list.filter((i) => i.id !== n.it?.id);
+  const others = list.filter((i) => n.later || i.id !== n.it?.id);
+  const row = (i) => { const over = !i.done && i.at < now && i.kind !== 'appt', when = i.allDay ? 'All day' : i.day !== d && i.at < now && !i.done && view === 'home' ? 'Due ' + day(i.at) : time(i.time), dot = `<i class="src ${i.src}"></i>`;
+    const more = `<button class="more" data-act="edit" data-id="${esc(i.id)}" aria-label="Details for ${esc(i.title)}">⋯</button>`;
+    return i.allDay || i.at >= addDays(now, 1).setHours(0, 0, 0, 0) ? `<div class="item"><div class="plain">${dot}<b>${esc(i.title)}</b><em>${when}</em></div>${more}</div>` : `<div class="item"><button class="tick" data-act="done" data-id="${esc(i.id)}:${i.day}" aria-pressed="${i.done}"><span class="dot">${TICK}</span><b>${esc(i.title)}</b><em class="${over ? 'over' : ''}">${when}</em></button>${more}</div>`; };
   const week = [6, 5, 4, 3, 2, 1, 0].map((b) => { const x = addDays(now, -b), v = H(key(x)).night || 0; return `<div class="${b ? '' : 'now'}"><i class="${v ? '' : 'n'}" style="height:${Math.min(100, v * 10) * .72}%"></i>${addDays(x, -1).toLocaleDateString('en-US', { weekday: 'short' })}</div>`; }).join('');
   const focus = document.activeElement?.dataset?.act && [document.activeElement.dataset.act, document.activeElement.dataset.id];
   const step = (f, label) => `<div class="step"><button data-act="step" data-id="${f}:-0.5" aria-label="Less ${esc(label)}">−</button><button data-act="step" data-id="${f}:0.5" aria-label="More ${esc(label)}">+</button></div>`;
@@ -229,20 +364,22 @@ function render() {
 <section class="next" aria-label="Next up">${nextCard(now, n)}</section></div>
 <main class="body">
 ${cloud ? '' : '<div class="note wide">Saving on this device only. Connect Firebase to sync your phone and StanbyME.</div>'}
-<nav class="links wide hm" aria-label="Launch">${LINKS.map(([t, u, i]) => `<a href="${u}" target="_blank" rel="noopener"><span>${icon(i)}</span>${t}</a>`).join('')}</nav>
+<nav class="links wide hm" aria-label="Launch">${LINKS.map(([t, u, i]) => u === '#calendar' ? `<button data-act="view" data-id="calendar"><span>${icon(i)}</span>${t}</button>` : `<a href="${u}" target="_blank" rel="noopener"><span>${icon(i)}</span>${t}</a>`).join('')}</nav>
 <section class="hm today"><div class="hd"><h2>${n.it && !n.later ? 'Also today' : 'Today'}</h2><button class="btn" data-act="add">Add</button></div>
-${others.map((i) => `<div class="item"><button class="tick" data-act="done" data-id="${esc(i.id)}" aria-pressed="${i.done}"><span class="dot">${TICK}</span><b>${esc(i.title)}</b><em class="${!i.done && i.at < now && i.kind !== 'appt' ? 'over' : ''}">${!i.daily && i.date < d ? 'Due ' + day(i.at) : time(i.time)}</em></button><button class="more" data-act="edit" data-id="${esc(i.id)}" aria-label="Edit ${esc(i.title)}">⋯</button></div>`).join('') || `<div class="empty">${n.it && !n.later ? 'Nothing else today.' : 'Nothing scheduled today.'}</div>`}
+${others.map(row).join('') || `<div class="empty">${n.it && !n.later ? 'Nothing else today.' : 'Nothing scheduled today.'}</div>`}
 ${n.it && !n.later ? `<div class="item"><button class="tick" data-act="edit" data-id="${esc(n.it.id)}"><b style="color:var(--mute)">Edit next up</b></button></div>` : ''}</section>
-<section class="hl" style="--r:${cloud ? 2 : 3}"><div class="hd"><h2>Health</h2>${nurl ? `<a class="btn" href="${esc(nurl)}" target="_blank" rel="noopener">Open app</a>` : ''}</div>
+<section class="hl" style="--r:${cloud ? 2 : 3}"><div class="hd"><h2>Health</h2><div class="step">${nurl ? `<a class="btn" href="${esc(nurl)}" target="_blank" rel="noopener">Open app</a>` : ''}<button class="btn" data-act="phone">iPhone sync</button></div></div>
 <div class="h"><div>${esc(S.nightName || 'Night hours')}<b>${hrs(h.night)}</b><small class="st">${sk ? sk + (sk > 1 ? ' nights' : ' night') + ' in a row' : ''}</small></div>${step('night', S.nightName || 'night hours')}</div>
 <div class="week">${week}</div>
 <div class="h"><div>Sleep<b>${hrs(h.sleep)}</b></div>${step('sleep', 'sleep')}</div>
 <div class="h"><div>Water<b>${h.water || 0} of 8 glasses</b></div><div class="step"><button data-act="step" data-id="water:-1" aria-label="Remove a glass">−</button><button data-act="step" data-id="water:1" aria-label="Add a glass">+</button></div></div>
 <div class="h"><div>Weight<b>${h.weight ? h.weight + ' lb' : 'Not logged'}</b></div><button class="btn" data-act="weight">${h.weight ? 'Change' : 'Log weight'}</button></div>
+${h.steps !== undefined ? `<div class="h"><div>Steps<b>${h.steps.toLocaleString('en-US')}</b></div><small>From iPhone</small></div>` : ''}
 <div class="h"><div>Workout<b>${h.workout ? 'Complete' : 'Not yet'}</b></div><button class="btn ${h.workout ? 'on' : ''}" data-act="workout">${h.workout ? 'Done' : 'Mark done'}</button></div></section>
 <section class="fun hm"><div class="hd"><h2>Unwind</h2><button class="btn wideonly" style="flex:none;min-height:44px" data-act="settings">Settings</button></div><div class="chips">${FUN.map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></section>
+${view === 'calendar' ? calendar(now, d, row) : ''}
 </main>
-<nav class="tabs" aria-label="Main"><button data-act="view" data-id="home" ${view === 'home' ? 'aria-current="page"' : ''}>Home</button><button data-act="view" data-id="health" ${view === 'health' ? 'aria-current="page"' : ''}>Health</button><button data-act="settings">Settings</button></nav></div>`;
+<nav class="tabs" aria-label="Main"><button data-act="view" data-id="home" ${view === 'home' ? 'aria-current="page"' : ''}>Home</button><button data-act="view" data-id="calendar" ${view === 'calendar' ? 'aria-current="page"' : ''}>Calendar</button><button data-act="view" data-id="health" ${view === 'health' ? 'aria-current="page"' : ''}>Health</button><button data-act="settings">Settings</button></nav></div>`;
   if (focus && !$('#dlg').open) [...document.querySelectorAll('[data-act]')].find((e) => e.dataset.act === focus[0] && e.dataset.id === focus[1])?.focus({ preventScroll: true });
 }
 
@@ -254,29 +391,52 @@ function openForm(html, onSubmit) {
   dlg.showModal();
 }
 const buttons = (extra = '') => `<div class="acts">${extra}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn go">Save</button></div>`;
-function itemForm(id) {
-  const now = new Date(), it = S.items?.[id] || { kind: 'appt', title: '', date: key(now), time: `${pad(Math.min(23, now.getHours() + 1))}:00`, link: '' };
+function itemForm(id, on) {
+  const now = new Date(), it = S.items?.[id] || { kind: 'appt', title: '', date: on || key(now), time: `${pad(Math.min(23, now.getHours() + 1))}:00`, link: '' };
   const opt = (v, t) => `<option value="${v}" ${it.kind === v ? 'selected' : ''}>${t}</option>`;
   openForm(`<h2>${id ? 'Edit' : 'Add to your day'}</h2>
 <label>Type<select name="kind" id="f-kind">${opt('appt', 'Appointment')}${opt('med', 'Medication')}${opt('task', 'Assignment or task')}</select></label>
 <label>What is it?<input name="title" id="f-title" required maxlength="80" value="${esc(it.title)}"></label>
-<label class="ck"><input type="checkbox" name="daily" id="f-daily" ${it.daily ? 'checked' : ''}>Repeats every day</label>
-<label id="l-date" ${it.daily ? 'hidden' : ''}>Date<input type="date" name="date" id="f-date" value="${esc(it.date || key(now))}"></label>
+<label>Repeats<select name="rep" id="f-rep"><option value="">Does not repeat</option><option value="weekly" ${it.repeat === 'weekly' ? 'selected' : ''}>Every week</option><option value="daily" ${it.daily ? 'selected' : ''}>Every day</option></select></label>
+<label id="l-date">Date<input type="date" name="date" id="f-date" value="${esc(it.date || key(now))}"></label>
+<label id="l-until">Until (optional)<input type="date" name="until" id="f-until" value="${esc(it.until)}"></label>
 <label>Time<input type="time" name="time" id="f-time" required value="${esc(it.time)}"></label>
+<label id="l-end">Ends (optional)<input type="time" name="end" id="f-end" value="${esc(it.end)}"></label>
+<label id="l-share">Family calendar<select name="share" id="f-share"><option value="">Keep it private</option><option value="busy" ${it.share === 'busy' ? 'selected' : ''}>Show only that I’m busy</option><option value="yes" ${it.share === 'yes' ? 'selected' : ''}>Share the event</option></select></label>
 <label id="l-link" ${it.kind === 'appt' ? '' : 'hidden'}>Meeting link (optional)<input name="link" id="f-link" inputmode="url" value="${esc(it.link)}"></label>
 <div class="err" role="alert"></div>
-${id && it.kind === 'appt' && !it.daily ? `<button type="button" class="btn" data-act="ics" data-id="${esc(id)}">Add to phone calendar with alerts</button>` : ''}
+${id && it.kind === 'appt' && !repeats(it) ? `<button type="button" class="btn" data-act="ics" data-id="${esc(id)}">Add to phone calendar with alerts</button>` : ''}
 ${buttons(id ? `<button type="button" class="btn" data-act="delete" data-id="${esc(id)}">Delete</button>` : '')}`, (f) => {
-    const daily = !!f.daily, title = f.title.trim(), err = (t) => { dlg.querySelector('.err').textContent = t; return false; };
+    const daily = f.rep === 'daily', weekly = f.rep === 'weekly', title = f.title.trim(), err = (t) => { dlg.querySelector('.err').textContent = t; return false; };
     if (!title) return err('Give it a name.');
     if (!daily && !f.date) return err('Pick a date.');
     if (f.kind === 'appt' && f.link && !safeUrl(f.link)) return err('That link does not look right.');
-    const nid = id || crypto.randomUUID();
-    save(['items', nid], { kind: f.kind, title, daily, date: daily ? '' : f.date, time: f.time, link: f.kind === 'appt' ? f.link.trim() : '' });
-    if (!id && f.kind === 'appt' && !daily) setTimeout(() => openForm(`<h2>Saved. Want alerts?</h2><p>This puts it in your phone’s calendar, with alerts one hour and 10 minutes before.</p><div class="acts"><button type="button" class="btn" data-act="close">Not now</button><button type="button" class="btn go" data-act="ics" data-id="${nid}">Add alerts</button></div>`, () => {}));
+    const nid = id || crypto.randomUUID(), share = f.kind === 'appt' && !daily && famBase() ? f.share || '' : '';
+    save(['items', nid], { kind: f.kind, title, daily, repeat: weekly ? 'weekly' : '', until: weekly && f.until >= f.date ? f.until : '', date: daily ? '' : f.date, time: f.time, end: f.end > f.time ? f.end : '', share, link: f.kind === 'appt' ? f.link.trim() : '' });
+    if (share || it.share) { save(['famPending', nid], true); pushFamily(nid); }
+    if (!id && f.kind === 'appt' && !daily && !weekly) setTimeout(() => openForm(`<h2>Saved. Want alerts?</h2><p>This puts it in your phone’s calendar, with alerts one hour and 10 minutes before.</p><div class="acts"><button type="button" class="btn" data-act="close">Not now</button><button type="button" class="btn go" data-act="ics" data-id="${nid}">Add alerts</button></div>`, () => {}));
   });
-  $('#f-kind').onchange = (e) => { $('#l-link').hidden = e.target.value !== 'appt'; if (!id) { $('#f-daily').checked = e.target.value === 'med'; $('#f-daily').onchange(); } };
-  $('#f-daily').onchange = () => { $('#l-date').hidden = $('#f-daily').checked; };
+  const fit = () => { const k = $('#f-kind').value, p = $('#f-rep').value, appt = k === 'appt'; $('#l-link').hidden = $('#l-end').hidden = !appt; $('#l-date').hidden = p === 'daily'; $('#l-until').hidden = p !== 'weekly'; $('#l-share').hidden = !appt || p === 'daily' || !famBase(); };
+  $('#f-rep').onchange = fit;
+  $('#f-kind').onchange = () => { if (!id) $('#f-rep').value = $('#f-kind').value === 'med' ? 'daily' : ''; fit(); };
+  fit();
+}
+function info(e) {
+  const url = safeUrl(e.link || '');
+  openForm(`<h2>${esc(e.title)}</h2><p>${day(e.at)}, ${e.allDay ? 'all day' : time(e.time)}<br>From ${esc(e.where)}. Make changes there.</p><div class="acts">${url ? `<a class="btn go" href="${esc(url)}" target="_blank" rel="noopener">Open link</a>` : ''}<button class="btn">Close</button></div>`, () => {});
+}
+function importPhone(text) {
+  const x = readPhone(text), d = key(new Date());
+  if (!x.lines) return 'That was not from the Fields HQ shortcut. Run it, then try again.';
+  if (x.events.length || /^calendar\|/m.test(text)) save(['phone'], { at: Date.now(), events: x.events.slice(0, 600) });
+  if (x.weight) save(['health', d, 'weight'], x.weight);
+  if (x.steps !== undefined) save(['health', d, 'steps'], x.steps);
+  toast(`Synced ${x.events.length} event${x.events.length === 1 ? '' : 's'}${x.weight ? ', weight' : ''}${x.steps !== undefined ? ', steps' : ''}`);
+  return '';
+}
+function phoneForm() {
+  openForm(`<h2>iPhone sync</h2><p>Do this on your iPhone. The shortcut copies your calendar, weight and steps, then you paste them here.</p><a class="btn go" href="shortcuts://run-shortcut?name=Fields%20HQ">1. Run the shortcut</a><button type="button" class="btn on" data-act="paste">2. Paste</button><label id="l-raw" hidden>Press and hold here, then tap Paste<textarea id="f-raw"></textarea></label><div class="err" role="alert"></div><div class="acts"><button type="button" class="btn" data-act="close">Close</button></div>`, () => {});
+  $('#f-raw').oninput = (e) => { const m = importPhone(e.target.value); if (m) dlg.querySelector('.err').textContent = m; else dlg.close(); };
 }
 function ics(id) {
   const it = S.items[id], at = parse(it.date, it.time), st = (d) => key(d).replace(/-/g, '') + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
@@ -285,20 +445,29 @@ function ics(id) {
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fields HQ//EN', 'BEGIN:VEVENT', `UID:${id}@fields-hq`, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART:' + st(at), 'DTEND:' + st(new Date(+at + 3600000)), 'SUMMARY:' + t(it.title), ...(url ? ['URL:' + url] : []), ...alarm(60), ...alarm(10), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = 'appointment.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
+const near = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const ACT = {
   view(id) { view = id; render(); scrollTo(0, 0); },
-  add() { itemForm(); }, edit(id) { itemForm(id); }, close() { dlg.close(); },
+  add(on) { itemForm(null, on); }, edit(id) { S.items?.[id] ? itemForm(id) : EXT[id] && info(EXT[id]); }, phone() { phoneForm(); },
+  day(id) { sel = id; const m = mid(id); if (m.getMonth() !== month.getMonth()) month = new Date(m.getFullYear(), m.getMonth(), 1); render(); },
+  month(n) { month = +n ? new Date(month.getFullYear(), month.getMonth() + +n, 1) : null; sel = +n ? key(month) : null; render(); },
+  hide(k) { hidden[k] = !hidden[k]; render(); },
+  async paste() { try { const m = importPhone(await navigator.clipboard.readText()); if (m) dlg.querySelector('.err').textContent = m; else dlg.close(); } catch { $('#l-raw').hidden = false; $('#f-raw').focus(); } }, close() { dlg.close(); },
   ics(id) { ics(id); dlg.close(); },
-  delete(id) { if (confirm('Delete this for good?')) { save(['items', id], undefined); dlg.close(); } },
-  done(id) { const it = { ...S.items[id], id }, d = key(new Date()); save(['done', doneKey(it, d), id], !isDone(it, d)); },
+  delete(id) { if (confirm('Delete this for good?')) { const shared = S.items[id].share; save(['items', id], undefined); if (shared) { save(['famPending', id], true); pushFamily(id); } dlg.close(); } },
+  done(v) { const [id, d] = v.split(':'), it = S.items?.[id] ? { ...S.items[id], id } : { id, ext: true }; save(['done', doneKey(it, d), id], !isDone(it, d)); },
   step(id) { const [f, n] = id.split(':'), d = key(new Date()), v = H(d)[f]; save(['health', d, f], v === undefined && f !== 'water' ? (n > 0 ? 7 : 0) : Math.min(f === 'water' ? 30 : 16, Math.max(0, (v || 0) + +n))); },
   workout() { const d = key(new Date()); save(['health', d, 'workout'], !H(d).workout); },
   weight() { const d = key(new Date()); openForm(`<h2>Log weight</h2><label>Pounds<input name="w" id="f-w" type="number" inputmode="decimal" step="0.1" min="50" max="900" required value="${esc(H(d).weight ?? '')}"></label>${buttons()}`, (f) => save(['health', d, 'weight'], +f.w)); },
   settings() {
     openForm(`<h2>Settings</h2><label>Your first name<input name="name" id="f-name" maxlength="30" value="${esc(S.name)}"></label>
 <label>Name for your nightly tracker<input name="nightName" id="f-night" maxlength="30" value="${esc(S.nightName)}"></label>
-<label>Link to its app (optional)<input name="nightUrl" id="f-nurl" inputmode="url" value="${esc(S.nightUrl)}"></label><div class="err" role="alert"></div>${buttons(cloud ? '<button type="button" class="btn" data-act="signout">Sign out</button>' : '')}`, (f) => {
+<label>Link to its app (optional)<input name="nightUrl" id="f-nurl" inputmode="url" value="${esc(S.nightUrl)}"></label>
+<label>Family Hub database URL<input name="furl" id="f-furl" inputmode="url" autocomplete="off" value="${esc(S.fam?.url || near('fields_family_hub_fb_url'))}"></label>
+<label>Family Sync Key<input name="fkey" id="f-fkey" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.fam?.key || near('fields_family_hub_fb_key'))}"></label><div class="err" role="alert"></div>${buttons(cloud ? '<button type="button" class="btn" data-act="signout">Sign out</button>' : '')}`, (f) => {
       if (f.nightUrl && !safeUrl(f.nightUrl)) { dlg.querySelector('.err').textContent = 'That link does not look right.'; return false; }
+      const nf = { url: f.furl.trim().replace(/\/+$/, ''), key: f.fkey.trim() };
+      if (nf.url !== (S.fam?.url || '') || nf.key !== (S.fam?.key || '')) { save(['fam'], nf); loadFamily(); }
       for (const k of ['name', 'nightName', 'nightUrl']) if (f[k].trim() !== (S[k] || '')) save([k], f[k].trim());
     });
   },
@@ -326,19 +495,20 @@ async function connect(cfg) {
   };
   U.onAuthStateChanged(auth, async (u) => {
     stop?.(); stop = null; user = u;
-    if (!u) { cloud = null; return login(fb); }
+    if (!u) { cloud = null; fam = []; return login(fb); }
     cloud = fb; ref = F.doc(db, 'hubs', u.uid);
     try {
       if (!(await F.getDoc(ref)).exists()) { await F.setDoc(ref, readLocal()); try { localStorage.removeItem(LOCAL); } catch {} }
-      stop = F.onSnapshot(ref, (s) => { S = { ...blank(), ...s.data() }; ready = true; render(); }, () => { ready = false; message('Your data could not be opened. Check that the rules in Firebase have your user ID.'); });
+      stop = F.onSnapshot(ref, (s) => { S = { ...blank(), ...s.data() }; const first = !ready; ready = true; render(); if (first) loadFamily(); }, () => { ready = false; message('Your data could not be opened. Check that the rules in Firebase have your user ID.'); });
     } catch { ready = false; message('Your data could not be opened. Check your connection, and that the rules in Firebase have your user ID.'); }
   });
 }
 const cfg = window.FIREBASE_CONFIG;
 if (cfg?.apiKey && cfg?.projectId) connect(cfg).catch(() => message('Could not reach Firebase. Check your connection.'));
-else { S = readLocal(); ready = true; render(); }
+else { S = readLocal(); ready = true; render(); loadFamily(); }
 setInterval(render, 30000);
-addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+addEventListener('visibilitychange', () => { if (!document.hidden && ready) { render(); loadFamily(); } });
+setInterval(() => { if (ready && !document.hidden) loadFamily(); }, 300000);
 matchMedia('(min-width:900px)').addEventListener('change', render);
 </script>
 </body>
