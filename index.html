@@ -78,7 +78,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
 .week i{display:block;border-radius:.4rem;background:var(--gold);min-height:4px}
 .week i.n{background:#d9cdbd}
 .week .now i{background:var(--red)}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:3}
 .tabs button{height:3.9rem;border:0;background:none;font-weight:600;color:var(--mute)}
 .tabs [aria-current]{color:#b5121a}
 .note{background:var(--sand);padding:.8rem 1rem;border-radius:1rem;font-size:.92rem}
@@ -97,9 +97,18 @@ label.ck input{width:1.5rem;min-height:1.5rem;accent-color:var(--red)}
 #toast{position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:2rem;padding:.7rem 1.2rem;font-weight:600;z-index:9;max-width:90vw}
 #toast:empty{display:none}
 [hidden]{display:none!important}
-[data-view=home] .cv,[data-view=health] .cv,[data-view=calendar] .hm,[data-view=calendar] .hl{display:none}
+.col{display:grid;gap:1.7rem;align-content:start}
+.page{font:700 2.2rem/1.1 'Zilla Slab',Georgia,serif;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:.92rem}
+.glance{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;padding:.7rem 0 .9rem;border-top:1px solid var(--line)}.glance b{font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.2rem 0 .3rem}.sum div{font-size:.88rem;color:var(--mute)}.sum b{display:block;font:700 1.55rem/1.2 'Zilla Slab',Georgia,serif;font-variant-numeric:lining-nums;color:var(--ink);overflow-wrap:anywhere}
+.bar.over i{background:#b5121a}
+.cat{border-top:1px solid var(--line);padding:.7rem 0 .8rem;width:100%;background:none;border-width:1px 0 0;text-align:left;display:block}.cat .bar{margin:.45rem 0 .1rem;height:.6rem}.cat .row b{font-weight:600}
+.roll{display:flex;align-items:center;gap:.7rem;border-top:1px solid var(--line);min-height:2.7rem;padding:.3rem 0;font-weight:500}.roll i{font-style:normal;font-weight:700;width:1.3rem;text-align:center;flex:none}.roll em{font-style:normal;margin-left:auto;color:var(--mute);font-size:.9rem;white-space:nowrap}
+.grp{font-weight:700;font-size:.95rem;margin:.9rem 0 .3rem}
 .cv h2.slab{font-size:2rem;line-height:1.1}
 .cv .hd{flex-wrap:wrap;gap:.5rem}
+.sq:disabled{opacity:.35;cursor:default}.chips .btn{white-space:nowrap}
 .sq{width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);font-size:1.3rem;line-height:1}
 .keys{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .8rem}
 .keys button{min-height:44px;border:1px solid #b09f8b;border-radius:3rem;background:#fff;padding:0 .9rem;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.45rem}
@@ -120,10 +129,11 @@ label.ck input{width:1.5rem;min-height:1.5rem;accent-color:var(--red)}
 .item .plain{flex:1;min-height:3.2rem;padding:.35rem 0;display:flex;align-items:center;gap:.8rem;font-weight:500}
 .item .plain b{font-weight:500;overflow-wrap:anywhere}
 textarea{width:100%;min-height:5rem;font:inherit;font-size:16px;border:1px solid #b09f8b;border-radius:.8rem;padding:.7rem}
-@media(max-width:899px){[data-view=calendar] .side{display:none}[data-view=calendar] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=home] .hl,[data-view=health] .hm,[data-view=health] .side{display:none}[data-view=health] .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}[data-view=health] .hl:not(.wt) h2{font:700 2.2rem/1.2 'Zilla Slab',Georgia,serif}}
+@media(max-width:899px){.app:not([data-view=home]) .side{display:none}.app:not([data-view=home]) .body{padding-top:calc(1.6rem + env(safe-area-inset-top))}.sq-gap{gap:.3rem}}
 @media(min-width:900px){
 html{font-size:clamp(13px,1.18vw,30px)}
-.app{display:grid;grid-template-columns:43% 57%;min-height:100vh}
+.app{display:grid;grid-template-columns:43% 57%;grid-template-rows:auto 1fr;min-height:100vh}
+.side{grid-row:1/3}.body{grid-column:2;grid-row:2}
 .side{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end}
 .scene{position:absolute;inset:0;height:100%}
 .head{padding:2.3rem 2.4rem 0}.head h1{font-size:4.3rem}.top{font-size:1.3rem}
@@ -132,13 +142,12 @@ html{font-size:clamp(13px,1.18vw,30px)}
 .big{font-size:7rem}.big small{font-size:2.5rem}.big.words{font-size:4rem}
 .what{font-size:1.75rem}.left,.next .k,.late{font-size:1.15rem}
 .next .btn{min-height:3.7rem;padding:0 2.2rem;font-size:1.3rem}
-.body{padding:1.6rem 2.4rem;grid-template-columns:1fr 1fr;gap:1.4rem 2.2rem;align-content:start;grid-template-rows:auto}
+.body{padding:1rem 2.4rem 1.6rem;grid-template-columns:1fr 1fr;gap:1.4rem 2.2rem;align-content:start;grid-template-rows:auto}
 .wide{grid-column:1/-1}
 .links{gap:.9rem .5rem}.links a,.links button{font-size:1rem}
 .links span{width:4.7rem;height:4.7rem;background:var(--red);color:#fff}.links svg{width:2.2rem;height:2.2rem}
 .links>:nth-child(even) span{background:var(--gold);color:var(--ink)}
 .chips .btn{flex:1 0 28%;min-height:2.8rem}
-.today{grid-column:1}.fun{grid-column:1}.hl{grid-column:2;grid-row:var(--r)/span 3}.hl.wt{grid-column:1;grid-row:auto}
 .h{min-height:3.3rem}.hd{min-height:2.4rem}
 .step button:not(.btn),.more{width:max(44px,2.4rem);height:max(44px,2.4rem)}
 .week{padding-bottom:.6rem}.week div{height:3.9rem}
@@ -147,7 +156,9 @@ html{font-size:clamp(13px,1.18vw,30px)}
 .grid .n{width:1.6rem;height:1.6rem;font-size:.9rem}.dots{display:none}
 .titles{display:block}.titles span{display:flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:500;line-height:1.35}
 .titles em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.titles .src{width:.45rem;height:.45rem}
-.tabs{display:none}
+.tabs{position:static;grid-column:2;grid-row:1;border:0;display:flex;gap:.4rem;padding:1.4rem 2.4rem 0;background:none}
+.tabs button{height:max(44px,2.7rem);padding:0 1.3rem;border-radius:3rem;font-size:1.05rem}.tabs button:last-child{margin-left:auto}.tabs [aria-current]{background:var(--ink);color:var(--gold)}
+.col{gap:1.4rem}.page{font-size:2.4rem}
 #toast{bottom:2rem}}
 @media(max-width:899px){.wideonly{display:none}}
 </style>
@@ -182,13 +193,13 @@ const LINKS = [
   ['USAJobs', 'https://www.usajobs.gov', 'M5 21V4M5 5h14l-3 4 3 4H5'],
   ['Indeed', 'https://www.indeed.com', 'M3 8h18v11H3zM9 8V5h6v3M3 13h18'],
   ['GitHub', 'https://github.com/jfields83-code', 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'],
-  ['Calendar', '#calendar', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4']
+  ['VA', 'https://www.va.gov/health-care/manage-health/', 'M12 3l8 3v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6zM12 8v7M8.500 11.500h7']
 ];
-const FUN = [['Scores', 'https://www.espn.com'], ['YouTube', 'https://www.youtube.com'], ['News', 'https://news.google.com'], ['FanDuel', 'https://www.fanduel.com'], ['PrizePicks', 'https://www.prizepicks.com']];
+const FUN = [['Scores', 'https://www.espn.com'], ['YouTube', 'https://www.youtube.com'], ['Spectrum TV', 'https://watch.spectrum.net'], ['News', 'https://news.google.com'], ['FanDuel', 'https://www.fanduel.com'], ['PrizePicks', 'https://www.prizepicks.com']];
 
 /* ---------- saving ---------- */
 const LOCAL = 'fields-hq-v1';
-const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {}, fam: {}, famPending: {}, phone: null, weightGoal: null });
+const blank = () => ({ name: '', nightName: 'Night hours', nightUrl: '', items: {}, done: {}, health: {}, fam: {}, famPending: {}, phone: null, weightGoal: null, income: 0, bills: {}, paid: {}, cats: {}, spend: {} });
 let S = blank(), view = 'home', cloud = null, user = null, ready = false, loadError = '';
 const readLocal = () => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(LOCAL) || '{}') }; } catch { return blank(); } };
 function toast(t) { $('#toast').textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => { $('#toast').textContent = ''; }, 3500); }
@@ -355,7 +366,7 @@ function weightNote() {
 function weightCard() {
   const n = weightNote(), b = '<div class="step"><button class="btn" data-act="goal">' + (S.weightGoal ? 'Goal' : 'Set goal') + '</button><button class="btn on" data-act="weight">Log weight</button></div>';
   const head = `<div class="hd"><h2>Weight</h2>${b}</div>`;
-  if (!n) return `<section class="hl wt">${head}<div class="empty">No weight logged yet.</div></section>`;
+  if (!n) return `<section class="wt">${head}<div class="empty">No weight logged yet.</div></section>`;
   const pts = n.w.filter(([k]) => daysBetween(k, n.d) <= 90); let chart = '';
   if (pts.length > 1) {
     const g = n.g?.goal, v = pts.map((p) => p[1]), near = g && Math.abs(g - n.now) < 15 ? [g] : [], lo = Math.min(...v, ...near) - 1, hi = Math.max(...v, ...near) + 1, span = daysBetween(pts[0][0], n.d) || 1;
@@ -363,13 +374,77 @@ function weightCard() {
     chart = `<svg viewBox="0 0 320 90" role="img" aria-label="Weight from ${pts[0][1]} to ${n.now} pounds since ${day(mid(pts[0][0]))}">${near.length ? `<path d="M6 ${Y(g)}H314" stroke="#16703a" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}<path d="M${pts.map(([k, y]) => X(k).toFixed(1) + ' ' + Y(y).toFixed(1)).join('L')}" fill="none" stroke="#171314" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="4.5" fill="#c4161c"/><text x="6" y="86" font-size="11" fill="#655a54">${day(mid(pts[0][0]))}</text><text x="314" y="86" font-size="11" fill="#655a54" text-anchor="end">${day(mid(n.d))}</text></svg>`;
   }
   const chg = n.diff === undefined ? '' : `<div class="chg ${n.kind}">${n.diff < 0 ? '▼ Down ' + -n.diff : n.diff > 0 ? '▲ Up ' + n.diff : 'No change'}${n.diff ? ' lb' : ''} since ${day(mid(n.prev))}</div>`;
-  return `<section class="hl wt">${head}<div class="now slab">${n.now}<small>lb, ${day(mid(n.d))}</small></div>${chg}<div class="say ${n.kind || ''}">${n.say}</div>
+  return `<section class="wt">${head}<div class="now slab">${n.now}<small>lb, ${day(mid(n.d))}</small></div>${chg}<div class="say ${n.kind || ''}">${n.say}</div>
 ${n.g ? `<div class="bar" role="img" aria-label="${Math.round(n.pct)} percent of the way to your goal"><i style="width:${n.pct}%"></i></div><div class="row"><small>${n.left ? n.left + ' lb to go' : 'Goal reached'}${n.moved > 0 ? `, ${n.moved} lb ${n.g.goal < n.g.start ? 'down' : 'up'} so far` : ''}</small><small>Goal: ${n.g.goal} lb</small></div>` : ''}${chart}</section>`;
 }
 // Asks before saving a number that is far from the last one, such as a mistyped digit.
 function saneWeight(w, d, from) {
   const last = weights().filter(([k]) => k <= d).pop()?.[1];
   return !last || Math.abs(w - last) / last < .08 || confirm(`${from} ${w} lb, but your last weight was ${last} lb. Save ${w}?`);
+}
+
+/* ---------- end-of-day rollup ---------- */
+// Things added later are not counted against earlier days.
+const FIRST = '2027-01-01';
+function rollup(d, now) {
+  const today = key(now), h = H(d), out = [];
+  const put = (name, done, note, id) => out.push({ name, done: !!done, note, id });
+  for (const i of dayEvents(d)) if (i.kind === 'med' && ((i.from || FIRST) <= d || i.done)) put(i.title, i.done, time(i.time), `${i.id}:${d}`);
+  put(S.nightName || 'Night hours', h.night > 0, h.night > 0 ? hrs(h.night) : 'Not logged');
+  put('Sleep', h.sleep > 0, h.sleep > 0 ? hrs(h.sleep) : 'Not logged');
+  put('Water', (h.water || 0) >= 8, `${h.water || 0} of 8`);
+  put('Workout', h.workout, '');
+  const tasks = (d === today ? listFor(d) : dayEvents(d).filter((e) => e.me)).filter((i) => i.kind !== 'med' && !i.allDay);
+  for (const i of tasks) put(i.title, i.done, time(i.time), `${i.id}:${i.day}`);
+  return out;
+}
+let rollDay = 0;
+function rollCard(now) {
+  const d = key(addDays(now, -rollDay)), all = rollup(d, now), yes = all.filter((i) => i.done), no = all.filter((i) => !i.done), late = now.getHours() >= 20;
+  const line = (i) => `<div class="roll"><i class="${i.done ? 'good' : 'flat'}" aria-hidden="true">${i.done ? '✓' : '○'}</i>${esc(i.name)}<em>${esc(i.note)}</em></div>`;
+  const back = key(addDays(now, -rollDay - 1)) >= '2026-12-31';
+  return `<section class="rollup"><div class="hd"><h2>${rollDay === 0 ? (late ? 'Your day, rolled up' : 'So far today') : rollDay === 1 ? 'Yesterday' : day(mid(d))}</h2><div class="step"><button class="sq" data-act="roll" data-id="1" aria-label="Day before" ${back ? '' : 'disabled'}>‹</button><button class="sq" data-act="roll" data-id="-1" aria-label="Day after" ${rollDay ? '' : 'disabled'}>›</button></div></div>
+<div class="bar" role="img" aria-label="${yes.length} of ${all.length} done"><i style="width:${all.length ? yes.length / all.length * 100 : 0}%"></i></div><div class="sub">${yes.length} of ${all.length} done${!no.length ? '. Clean sweep.' : ''}${rollDay || late ? '' : '. The full rollup shows at 8 PM.'}</div>
+${!rollDay && !late ? '</section>' : `${no.length ? `<div class="grp">Not checked off</div>${no.map(line).join('')}` : ''}${yes.length ? `<div class="grp">Done</div>${yes.map(line).join('')}` : ''}</section>`}`;
+}
+
+/* ---------- money ---------- */
+const usd = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const cents = (n) => Math.round(n * 100) / 100;
+const FREQ = { monthly: 'Every month', weekly: 'Every week', biweekly: 'Every 2 weeks', quarterly: 'Every 3 months', yearly: 'Every year', once: 'One time' };
+function billDates(b, from, to) {
+  const out = [], [y, m, d] = b.due.split('-').map(Number), jump = { monthly: 1, quarterly: 3, yearly: 12 }[b.freq], days = { weekly: 7, biweekly: 14 }[b.freq];
+  for (let n = 0; n < 2000; n++) {
+    let k = b.due;
+    if (n && jump) { const last = new Date(y, m + n * jump, 0).getDate(); k = key(new Date(y, m - 1 + n * jump, Math.min(d, last))); }
+    else if (n && days) k = key(addDays(mid(b.due), n * days));
+    else if (n) break;
+    if (k > to) break;
+    if (k >= from) out.push(k);
+  }
+  return out;
+}
+const billsIn = (from, to) => Object.entries(S.bills || {}).flatMap(([id, b]) => billDates(b, from, to).map((d) => ({ ...b, id, d, paid: !!S.paid?.[d]?.[id] }))).sort((a, b) => a.d.localeCompare(b.d) || a.name.localeCompare(b.name));
+function billRow(b, today, amount = true) {
+  const over = !b.paid && !b.auto && b.d < today;
+  return `<div class="item"><button class="tick" data-act="pay" data-id="${esc(b.id)}:${b.d}" aria-pressed="${b.paid}" aria-label="${b.paid ? 'Paid' : 'Mark paid'}: ${esc(b.name)}"><span class="dot">${TICK}</span><b>${esc(b.name)}${b.auto ? ' <span class="sub">Autopay</span>' : ''}</b><em class="${over ? 'over' : ''}">${amount ? usd(b.amt) + ', ' : ''}${over ? 'was due ' : ''}${b.d === today ? 'today' : mid(b.d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</em></button><button class="more" data-act="bill" data-id="${esc(b.id)}" aria-label="Edit ${esc(b.name)}">⋯</button></div>`;
+}
+const dueSoon = (now) => billsIn(key(addDays(now, -31)), key(addDays(now, 7))).filter((b) => !b.paid && !(b.auto && b.d < key(now)));
+let cash = null;
+function moneyPage(now, today) {
+  cash ??= new Date(now.getFullYear(), now.getMonth(), 1);
+  const ym = key(cash).slice(0, 7), bills = billsIn(ym + '-01', key(new Date(cash.getFullYear(), cash.getMonth() + 1, 0))), spent = Object.entries(S.spend?.[ym] || {}).map(([id, s]) => ({ ...s, id })).sort((a, b) => b.d.localeCompare(a.d));
+  const sumB = cents(bills.reduce((a, b) => a + b.amt, 0)), owed = cents(bills.filter((b) => !b.paid).reduce((a, b) => a + b.amt, 0)), sumS = cents(spent.reduce((a, s) => a + s.amt, 0)), left = cents((S.income || 0) - sumB - sumS);
+  const cats = Object.entries(S.cats || {}).sort((a, b) => a[1].name.localeCompare(b[1].name)), by = (id) => cents(spent.filter((s) => s.cat === id).reduce((a, s) => a + s.amt, 0));
+  return `<div class="wide hd" style="flex-wrap:wrap;gap:.5rem"><h1 class="page">${cash.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h1><div class="step"><button class="sq" data-act="cash" data-id="-1" aria-label="Previous month">‹</button><button class="btn" data-act="cash" data-id="0">This month</button><button class="sq" data-act="cash" data-id="1" aria-label="Next month">›</button></div></div>
+<div class="col"><section><div class="hd"><h2>Budget</h2><button class="btn" data-act="income">${S.income ? 'Take-home' : 'Set take-home'}</button></div>
+<div class="sum"><div>Coming in<b>${usd(S.income || 0)}</b></div><div>Bills<b>${usd(sumB)}</b></div><div>Spent<b>${usd(sumS)}</b></div></div>
+${S.income ? `<div class="bar ${left < 0 ? 'over' : ''}" role="img" aria-label="${usd(cents(sumB + sumS))} of ${usd(S.income)} used"><i style="width:${Math.min(100, (sumB + sumS) / S.income * 100)}%"></i></div><div class="what ${left < 0 ? 'bad' : 'good'}">${left < 0 ? usd(-left) + ' over budget' : usd(left) + ' left'}</div>` : '<div class="sub">Add your monthly take-home pay to see what’s left.</div>'}</section>
+<section><div class="hd"><h2>Bills</h2><button class="btn on" data-act="bill">Add bill</button></div>${bills.map((b) => billRow(b, today)).join('') || '<div class="empty">No bills this month.</div>'}${bills.length ? `<div class="empty">${owed ? usd(owed) + ' still to pay' : 'Everything is paid'}</div>` : ''}</section></div>
+<div class="col"><section><div class="hd"><h2>Spending limits</h2><div class="step"><button class="btn" data-act="cat">Add limit</button></div></div>
+${cats.map(([id, c]) => { const u = by(id); return `<button class="cat" data-act="cat" data-id="${esc(id)}"><span class="row"><b>${esc(c.name)}</b><span class="${u > c.limit ? 'bad' : 'sub'}">${usd(u)} of ${usd(c.limit)}</span></span><span class="bar ${u > c.limit ? 'over' : ''}" style="display:block"><i style="width:${Math.min(100, c.limit ? u / c.limit * 100 : 100)}%"></i></span></button>`; }).join('') || '<div class="empty">Set a monthly limit for things like groceries, gas or eating out.</div>'}</section>
+<section><div class="hd"><h2>Spending</h2><button class="btn on" data-act="spend">Add spending</button></div>
+${spent.map((s) => `<div class="item"><div class="plain"><b>${esc(s.note || S.cats?.[s.cat]?.name || 'Spending')}</b><em>${usd(s.amt)}, ${mid(s.d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</em></div><button class="more" data-act="spend" data-id="${ym}:${esc(s.id)}" aria-label="Edit ${esc(s.note || 'spending')}">⋯</button></div>`).join('') || '<div class="empty">Nothing logged this month.</div>'}</section></div>`;
 }
 
 /* ---------- drawing the page ---------- */
@@ -404,20 +479,20 @@ let month = null, sel = null;
 function calendar(now, today, row) {
   month ??= new Date(now.getFullYear(), now.getMonth(), 1); sel ??= today;
   const first = addDays(month, -month.getDay()), weeks = Math.ceil((month.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7);
-  const show = (k) => dayEvents(k).filter((e) => !hidden[e.src]);
+  const show = (k) => dayEvents(k).filter((e) => !hidden[e.src] && e.kind !== 'med');
   const cells = Array.from({ length: weeks * 7 }, (_, i) => { const x = addDays(first, i), k = key(x), ev = show(k).filter((e) => !e.daily);
     return `<button data-act="day" data-id="${k}" aria-pressed="${k === sel}" aria-label="${day(x)}, ${ev.length} event${ev.length === 1 ? '' : 's'}" class="${x.getMonth() !== month.getMonth() ? 'out' : ''} ${k === today ? 'is-today' : ''}"><span class="n">${x.getDate()}</span><span class="dots">${ev.slice(0, 4).map((e) => `<i class="${e.src}"></i>`).join('')}</span><span class="titles">${ev.slice(0, ev.length > 3 ? 2 : 3).map((e) => `<span><i class="src ${e.src}"></i><em>${esc(e.title)}</em></span>`).join('')}${ev.length > 3 ? `<span><em>+${ev.length - 2} more</em></span>` : ''}</span></button>`; }).join('');
   const names = [['mine', 'Mine'], ['fam', 'Family'], ['school', 'School'], ['phone', 'iPhone']], ago = S.phone?.at ? new Date(S.phone.at) : null;
   return `<section class="cv"><div class="hd"><h2 class="slab">${month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h2><div class="step"><button class="sq" data-act="month" data-id="-1" aria-label="Previous month">‹</button><button class="btn" data-act="month" data-id="0">Today</button><button class="sq" data-act="month" data-id="1" aria-label="Next month">›</button></div></div>
 <div class="keys">${names.map(([k, t]) => `<button data-act="hide" data-id="${k}" aria-pressed="${!hidden[k]}"><i class="src ${k}"></i>${t}</button>`).join('')}</div>
 <div class="dow">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((x) => `<span>${x}</span>`).join('')}</div><div class="grid">${cells}</div>
-<div class="agenda"><div class="hd"><h2>${day(mid(sel))}</h2><div class="step"><button class="btn wideonly" data-act="view" data-id="home">Home</button><button class="btn" data-act="phone">iPhone sync</button><button class="btn on" data-act="add" data-id="${sel}">Add</button></div></div>${show(sel).map(row).join('') || '<div class="empty">Nothing on this day.</div>'}</div>
+<div class="agenda"><div class="hd"><h2>${day(mid(sel))}</h2><div class="step"><button class="btn" data-act="phone">iPhone sync</button><button class="btn on" data-act="add" data-id="${sel}">Add</button></div></div>${show(sel).map(row).join('') || '<div class="empty">Nothing on this day.</div>'}</div>
 <p class="empty">${famState ? esc(famState) + ' ' : !S.fam?.key ? 'Connect the Family Hub in Settings. ' : ''}${ago ? 'iPhone last synced ' + day(ago) + ', ' + clock(ago).join(' ') + '.' : 'iPhone calendar not synced yet.'}</p></section>`;
 }
 function render() {
   if (!ready) return;
   const now = new Date(), d = key(now), sc = scene(now), list = listFor(d), n = pickNext(now, list), h = H(d), sk = streak(now);
-  const others = list.filter((i) => n.later || i.id !== n.it?.id);
+  const others = list.filter((i) => i.kind !== 'med' && (n.later || i.id !== n.it?.id)), meds = list.filter((i) => i.kind === 'med'), soon = view === 'home' ? dueSoon(now) : [];
   const row = (i) => { const over = !i.done && i.at < now && i.kind !== 'appt', when = i.allDay ? 'All day' : i.day !== d && i.at < now && !i.done && view === 'home' ? 'Due ' + day(i.at) : time(i.time), dot = `<i class="src ${i.src}"></i>`;
     const more = `<button class="more" data-act="edit" data-id="${esc(i.id)}" aria-label="Details for ${esc(i.title)}">⋯</button>`;
     return i.allDay || i.at >= addDays(now, 1).setHours(0, 0, 0, 0) ? `<div class="item"><div class="plain">${dot}<b>${esc(i.title)}</b><em>${when}</em></div>${more}</div>` : `<div class="item"><button class="tick" data-act="done" data-id="${esc(i.id)}:${i.day}" aria-pressed="${i.done}"><span class="dot">${TICK}</span><b>${esc(i.title)}</b><em class="${over ? 'over' : ''}">${when}</em></button>${more}</div>`; };
@@ -430,23 +505,24 @@ function render() {
 <section class="next" aria-label="Next up">${nextCard(now, n)}</section></div>
 <main class="body">
 ${cloud ? '' : '<div class="note wide">Saving on this device only. Connect Firebase to sync your phone and StanbyME.</div>'}
-${S.phone?.at && now - S.phone.at > 86400000 ? `<div class="note row wide hm"><span>iPhone last synced ${day(new Date(S.phone.at))}.</span><button class="btn" data-act="phone">Sync now</button></div>` : ''}
-<nav class="links wide hm" aria-label="Launch">${LINKS.map(([t, u, i]) => u === '#calendar' ? `<button data-act="view" data-id="calendar"><span>${icon(i)}</span>${t}</button>` : `<a href="${u}" target="_blank" rel="noopener"><span>${icon(i)}</span>${t}</a>`).join('')}</nav>
-<section class="hm today"><div class="hd"><h2>${n.it && !n.later ? 'Also today' : 'Today'}</h2><button class="btn" data-act="add">Add</button></div>
-${others.map(row).join('') || `<div class="empty">${n.it && !n.later ? 'Nothing else today.' : 'Nothing scheduled today.'}</div>`}
-${n.it && !n.later ? `<div class="item"><button class="tick" data-act="edit" data-id="${esc(n.it.id)}"><b style="color:var(--mute)">Edit next up</b></button></div>` : ''}</section>
-<section class="hl" style="--r:${cloud ? 2 : 3}"><div class="hd"><h2>Health</h2><div class="step">${nurl ? `<a class="btn" href="${esc(nurl)}" target="_blank" rel="noopener">Open app</a>` : ''}<button class="btn" data-act="phone">iPhone sync</button></div></div>
+${view === 'calendar' ? calendar(now, d, row) : view === 'money' ? moneyPage(now, d) : view === 'health' ? `<h1 class="page wide">Health</h1>
+<div class="col"><section class="meds"><div class="hd"><h2>Medications</h2><button class="btn" data-act="addmed">Add</button></div>${meds.map(row).join('') || '<div class="empty">No medications added.</div>'}</section>${rollCard(now)}</div>
+<div class="col"><section class="hl"><div class="hd"><h2>Trackers</h2><div class="step">${nurl ? `<a class="btn" href="${esc(nurl)}" target="_blank" rel="noopener">Open app</a>` : ''}<button class="btn" data-act="phone">iPhone sync</button></div></div>
 <div class="h"><div>${esc(S.nightName || 'Night hours')}<b>${hrs(h.night)}</b><small class="st">${sk ? sk + (sk > 1 ? ' nights' : ' night') + ' in a row' : ''}</small></div>${step('night', S.nightName || 'night hours')}</div>
 <div class="week">${week}</div>
 <div class="h"><div>Sleep<b>${hrs(h.sleep)}</b></div>${step('sleep', 'sleep')}</div>
 <div class="h"><div>Water<b>${h.water || 0} of 8 glasses</b></div><div class="step"><button data-act="step" data-id="water:-1" aria-label="Remove a glass">−</button><button data-act="step" data-id="water:1" aria-label="Add a glass">+</button></div></div>
 ${h.steps !== undefined ? `<div class="h"><div>Steps<b>${h.steps.toLocaleString('en-US')}</b></div><small>From iPhone</small></div>` : ''}
-<div class="h"><div>Workout<b>${h.workout ? 'Complete' : 'Not yet'}</b></div><button class="btn ${h.workout ? 'on' : ''}" data-act="workout">${h.workout ? 'Done' : 'Mark done'}</button></div></section>
-<section class="fun hm"><div class="hd"><h2>Unwind</h2><button class="btn wideonly" style="flex:none;min-height:44px" data-act="settings">Settings</button></div><div class="chips">${FUN.map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></section>
-${view === 'calendar' ? calendar(now, d, row) : ''}
-${weightCard()}
+<div class="h"><div>Workout<b>${h.workout ? 'Complete' : 'Not yet'}</b></div><button class="btn ${h.workout ? 'on' : ''}" data-act="workout">${h.workout ? 'Done' : 'Mark done'}</button></div></section>${weightCard()}</div>` : `${S.phone?.at && now - S.phone.at > 86400000 ? `<div class="note row wide"><span>iPhone last synced ${day(new Date(S.phone.at))}.</span><button class="btn" data-act="phone">Sync now</button></div>` : ''}
+<nav class="links wide" aria-label="Launch">${LINKS.map(([t, u, i]) => `<a href="${u}" target="_blank" rel="noopener"><span>${icon(i)}</span>${t}</a>`).join('')}</nav>
+<div class="col"><section class="today"><div class="hd"><h2>${n.it && !n.later ? 'Also today' : 'Today'}</h2><button class="btn" data-act="add">Add</button></div>
+${others.map(row).join('') || `<div class="empty">${n.it && !n.later ? 'Nothing else today.' : 'Nothing scheduled today.'}</div>`}
+${n.it && !n.later && n.it.kind !== 'med' ? `<div class="item"><button class="tick" data-act="edit" data-id="${esc(n.it.id)}"><b style="color:var(--mute)">Edit next up</b></button></div>` : ''}</section></div>
+<div class="col">${soon.length ? `<section><div class="hd"><h2>Bills due</h2><button class="btn" data-act="view" data-id="money">Money</button></div>${soon.map((b) => billRow(b, d, false)).join('')}</section>` : ''}
+<section><div class="hd"><h2>Health today</h2><button class="btn" data-act="view" data-id="health">Open</button></div><div class="glance">${meds.length ? `<span>Meds <b>${meds.filter((i) => i.done).length} of ${meds.length}</b></span>` : ''}<span>${esc(S.nightName || 'Night hours')} <b>${h.night > 0 ? hrs(h.night) : 'not logged'}</b></span><span>Water <b>${h.water || 0} of 8</b></span><span>Workout <b>${h.workout ? 'done' : 'not yet'}</b></span></div></section>
+<section class="fun"><div class="hd"><h2>Unwind</h2></div><div class="chips">${FUN.map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></section></div>`}
 </main>
-<nav class="tabs" aria-label="Main"><button data-act="view" data-id="home" ${view === 'home' ? 'aria-current="page"' : ''}>Home</button><button data-act="view" data-id="calendar" ${view === 'calendar' ? 'aria-current="page"' : ''}>Calendar</button><button data-act="view" data-id="health" ${view === 'health' ? 'aria-current="page"' : ''}>Health</button><button data-act="settings">Settings</button></nav></div>`;
+<nav class="tabs" aria-label="Main"><button data-act="view" data-id="home" ${view === 'home' ? 'aria-current="page"' : ''}>Home</button><button data-act="view" data-id="calendar" ${view === 'calendar' ? 'aria-current="page"' : ''}>Calendar</button><button data-act="view" data-id="health" ${view === 'health' ? 'aria-current="page"' : ''}>Health</button><button data-act="view" data-id="money" ${view === 'money' ? 'aria-current="page"' : ''}>Money</button><button data-act="settings">Settings</button></nav></div>`;
   if (focus && !$('#dlg').open) [...document.querySelectorAll('[data-act]')].find((e) => e.dataset.act === focus[0] && e.dataset.id === focus[1])?.focus({ preventScroll: true });
 }
 
@@ -458,8 +534,8 @@ function openForm(html, onSubmit) {
   dlg.showModal();
 }
 const buttons = (extra = '') => `<div class="acts">${extra}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn go">Save</button></div>`;
-function itemForm(id, on) {
-  const now = new Date(), it = S.items?.[id] || { kind: 'appt', title: '', date: on || key(now), time: `${pad(Math.min(23, now.getHours() + 1))}:00`, link: '' };
+function itemForm(id, on, kind) {
+  const now = new Date(), it = S.items?.[id] || { kind: kind || 'appt', daily: kind === 'med', title: '', date: on || key(now), time: `${pad(Math.min(23, now.getHours() + 1))}:00`, link: '' };
   const opt = (v, t) => `<option value="${v}" ${it.kind === v ? 'selected' : ''}>${t}</option>`;
   openForm(`<h2>${id ? 'Edit' : 'Add to your day'}</h2>
 <label>Type<select name="kind" id="f-kind">${opt('appt', 'Appointment')}${opt('med', 'Medication')}${opt('task', 'Assignment or task')}</select></label>
@@ -479,7 +555,7 @@ ${buttons(id ? `<button type="button" class="btn" data-act="delete" data-id="${e
     if (!daily && !f.date) return err('Pick a date.');
     if (f.kind === 'appt' && f.link && !safeUrl(f.link)) return err('That link does not look right.');
     const nid = id || crypto.randomUUID(), share = f.kind === 'appt' && !daily && famBase() ? f.share || '' : '';
-    save(['items', nid], { kind: f.kind, title, daily, repeat: weekly ? 'weekly' : '', until: weekly && f.until >= f.date ? f.until : '', date: daily ? '' : f.date, time: f.time, end: f.end > f.time ? f.end : '', share, link: f.kind === 'appt' ? f.link.trim() : '' });
+    save(['items', nid], { from: id ? it.from || FIRST : key(new Date()), kind: f.kind, title, daily, repeat: weekly ? 'weekly' : '', until: weekly && f.until >= f.date ? f.until : '', date: daily ? '' : f.date, time: f.time, end: f.end > f.time ? f.end : '', share, link: f.kind === 'appt' ? f.link.trim() : '' });
     if (share || it.share) { save(['famPending', nid], true); pushFamily(nid); }
     if (!id && f.kind === 'appt' && !daily && !weekly) setTimeout(() => openForm(`<h2>Saved. Want alerts?</h2><p>This puts it in your phone’s calendar, with alerts one hour and 10 minutes before.</p><div class="acts"><button type="button" class="btn" data-act="close">Not now</button><button type="button" class="btn go" data-act="ics" data-id="${nid}">Add alerts</button></div>`, () => {}));
   });
@@ -555,6 +631,34 @@ const ACT = {
       for (const k of ['name', 'nightName', 'nightUrl']) if (f[k].trim() !== (S[k] || '')) save([k], f[k].trim());
     });
   },
+  addmed() { itemForm(null, null, 'med'); },
+  roll(n) { rollDay = Math.max(0, rollDay + +n); render(); },
+  cash(n) { cash = +n ? new Date(cash.getFullYear(), cash.getMonth() + +n, 1) : null; render(); },
+  pay(v) { const [id, d] = v.split(':'); save(['paid', d, id], !S.paid?.[d]?.[id]); },
+  income() { openForm(`<h2>Monthly take-home</h2><label>What you bring home in a normal month<input name="n" id="f-n" type="number" inputmode="decimal" step="0.01" min="0" max="1000000" required value="${S.income || ''}"></label>${buttons()}`, (f) => save(['income'], cents(+f.n))); },
+  bill(id) {
+    const b = S.bills?.[id] || { name: '', amt: '', due: key(new Date()), freq: 'monthly', auto: false, link: '' };
+    openForm(`<h2>${id ? 'Edit bill' : 'Add a bill'}</h2><label>Name<input name="name" id="f-bn" required maxlength="60" value="${esc(b.name)}"></label><label>Amount<input name="amt" id="f-ba" type="number" inputmode="decimal" step="0.01" min="0" max="1000000" required value="${esc(b.amt)}"></label>
+<label>${id ? 'First due date' : 'Next due date'}<input name="due" id="f-bd" type="date" required value="${esc(b.due)}"></label><label>How often<select name="freq" id="f-bf">${Object.entries(FREQ).map(([k, v]) => `<option value="${k}" ${b.freq === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+<label class="ck"><input type="checkbox" name="auto" id="f-bau" ${b.auto ? 'checked' : ''}>On autopay</label><label>Link to pay (optional)<input name="link" id="f-bl" inputmode="url" value="${esc(b.link)}"></label><p class="sub">Leave out account and card numbers.</p>${safeUrl(b.link) && id ? `<a class="btn" href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">Go pay this bill</a>` : ''}<div class="err" role="alert"></div>${buttons(id ? `<button type="button" class="btn" data-act="delbill" data-id="${esc(id)}">Delete</button>` : '')}`, (f) => {
+      if (f.link && !safeUrl(f.link)) { dlg.querySelector('.err').textContent = 'That link does not look right.'; return false; }
+      save(['bills', id || crypto.randomUUID()], { name: f.name.trim(), amt: cents(+f.amt), due: f.due, freq: f.freq, auto: !!f.auto, link: f.link.trim() });
+    });
+  },
+  delbill(id) { if (confirm('Delete this bill from every month?')) { save(['bills', id], undefined); dlg.close(); } },
+  cat(id) {
+    const c = S.cats?.[id] || { name: '', limit: '' };
+    openForm(`<h2>${id ? 'Edit limit' : 'Add a spending limit'}</h2><label>Category<input name="name" id="f-cn" required maxlength="40" value="${esc(c.name)}"></label><label>Monthly limit<input name="limit" id="f-cl" type="number" inputmode="decimal" step="0.01" min="0" max="1000000" required value="${esc(c.limit)}"></label>${buttons(id ? `<button type="button" class="btn" data-act="delcat" data-id="${esc(id)}">Delete</button>` : '')}`, (f) => save(['cats', id || crypto.randomUUID()], { name: f.name.trim(), limit: cents(+f.limit) }));
+  },
+  delcat(id) { if (confirm('Delete this limit? Your logged spending stays.')) { save(['cats', id], undefined); dlg.close(); } },
+  spend(v) {
+    const [ym, id] = (v || '').split(':'), s = S.spend?.[ym]?.[id] || { d: key(new Date()), amt: '', cat: '', note: '' };
+    openForm(`<h2>${id ? 'Edit spending' : 'Add spending'}</h2><label>Amount<input name="amt" id="f-sa" type="number" inputmode="decimal" step="0.01" min="0.01" max="1000000" required value="${esc(s.amt)}"></label><label>Category<select name="cat" id="f-sc"><option value="">Other</option>${Object.entries(S.cats || {}).map(([k, c]) => `<option value="${esc(k)}" ${s.cat === k ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label><label>Note (optional)<input name="note" id="f-sn" maxlength="60" value="${esc(s.note)}"></label><label>Date<input name="d" id="f-sd" type="date" required value="${esc(s.d)}"></label>${buttons(id ? `<button type="button" class="btn" data-act="delspend" data-id="${esc(v)}">Delete</button>` : '')}`, (f) => {
+      if (id && ym !== f.d.slice(0, 7)) save(['spend', ym, id], undefined);
+      save(['spend', f.d.slice(0, 7), id || crypto.randomUUID()], { d: f.d, amt: cents(+f.amt), cat: f.cat, note: f.note.trim() });
+    });
+  },
+  delspend(v) { const [ym, id] = v.split(':'); save(['spend', ym, id], undefined); dlg.close(); },
   async backup() {
     const { fam: _, famPending: __, ...data } = S, name = `fields-hq-backup-${key(new Date())}.json`;
     const file = new File([JSON.stringify({ app: 'fields-hq', saved: new Date().toISOString(), data }, null, 1)], name, { type: 'application/json' });
@@ -572,7 +676,10 @@ const ACT = {
       const items = Object.fromEntries(Object.entries(obj(d.items)).filter(([, i]) => i && typeof i.title === 'string' && HM.test(i.time) && (i.daily || YMD.test(i.date))));
       if (!confirm(`Replace everything in Fields HQ with the backup from ${new Date(b.saved).toLocaleDateString('en-US')}? This cannot be undone.`)) return;
       const phone = d.phone && Array.isArray(d.phone.events) ? { at: +d.phone.at || 0, events: d.phone.events.filter((e) => e && [e.t, e.s, e.e].every((x) => typeof x === 'string')).map((e) => ({ t: e.t, s: e.s, e: e.e, a: !!e.a, c: str(e.c), u: str(e.u) })) } : null;
-      const next = { ...blank(), name: str(d.name), nightName: str(d.nightName), nightUrl: str(d.nightUrl), items, done: obj(d.done), health: obj(d.health), phone, weightGoal: +obj(d.weightGoal).goal > 0 && +obj(d.weightGoal).start > 0 ? { goal: +d.weightGoal.goal, start: +d.weightGoal.start } : null, fam: S.fam || {}, famPending: S.famPending || {} };
+      const pick = (o, ok, fix) => Object.fromEntries(Object.entries(obj(o)).filter(([, x]) => x && ok(x)).map(([k, x]) => [k, fix(x)]));
+      const bills = pick(d.bills, (x) => YMD.test(x.due) && FREQ[x.freq], (x) => ({ name: str(x.name), amt: +x.amt || 0, due: x.due, freq: x.freq, auto: !!x.auto, link: str(x.link) }));
+      const spend = Object.fromEntries(Object.entries(obj(d.spend)).map(([m, o]) => [m, pick(o, (x) => YMD.test(x.d), (x) => ({ d: x.d, amt: +x.amt || 0, cat: str(x.cat), note: str(x.note) }))]));
+      const next = { ...blank(), income: +d.income || 0, bills, spend, paid: obj(d.paid), cats: pick(d.cats, (x) => x.name, (x) => ({ name: str(x.name), limit: +x.limit || 0 })), name: str(d.name), nightName: str(d.nightName), nightUrl: str(d.nightUrl), items, done: obj(d.done), health: obj(d.health), phone, weightGoal: +obj(d.weightGoal).goal > 0 && +obj(d.weightGoal).start > 0 ? { goal: +d.weightGoal.goal, start: +d.weightGoal.start } : null, fam: S.fam || {}, famPending: S.famPending || {} };
       try { if (cloud) await cloud.replace(next); else localStorage.setItem(LOCAL, JSON.stringify(next)); } catch { return bad('The backup could not be restored. Nothing was changed.'); }
       S = next; dlg.close(); render(); toast('Backup restored.');
     };
